@@ -23,11 +23,11 @@
   <tr>
     <td width="56%" valign="top">
 
-Hi, I'm Descellia, a Computer Science student at **Universitas Multimedia Nusantara** focused on AI and machine learning.
+Hi, I'm Descellia, a Computer Science student at **Universitas Multimedia Nusantara** with a strong interest in artificial intelligence, machine learning, and data-driven innovation.
 
-I'm an **LLM & Data Evaluation Intern at AI Rudder**, and my thesis applies **GATv2** to Internet Gaming Disorder risk classification on population graphs.
+I enjoy exploring how technology can turn complex problems into meaningful solutions, from building intelligent systems and evaluating AI models to developing data-driven applications. My interests span AI research, intelligent systems, data analytics, and creating technology-driven solutions with real-world impact.
 
-**Open to** internships and research collaborations in AI evaluation and machine learning.
+Always curious, always learning, and open to opportunities to collaborate, create, and grow.
 
   </td>
     <td width="44%" valign="middle" align="center">

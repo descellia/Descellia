@@ -21,16 +21,12 @@
 
 <table>
   <tr>
-    <td width="56%" valign="top">
-
-Hi, I'm Descellia, a Computer Science student at **Universitas Multimedia Nusantara** with a strong interest in artificial intelligence, machine learning, and data-driven innovation.
-
-I enjoy exploring how technology can turn complex problems into meaningful solutions, from building intelligent systems and evaluating AI models to developing data-driven applications. My interests span AI research, intelligent systems, data analytics, and creating technology-driven solutions with real-world impact.
-
-Always curious, always learning, and open to opportunities to collaborate, create, and grow.
-
-  </td>
-    <td width="44%" valign="middle" align="center">
+    <td width="58%" valign="middle">
+      <p align="justify">Hi, I'm Descellia, a Computer Science student at <b>Universitas Multimedia Nusantara</b> with a strong interest in artificial intelligence, machine learning, and data-driven innovation.</p>
+      <p align="justify">I enjoy exploring how technology can turn complex problems into meaningful solutions, from building intelligent systems and evaluating AI models to developing data-driven applications. My interests span AI research, intelligent systems, data analytics, and creating technology-driven solutions with real-world impact.</p>
+      <p align="justify">Always curious, always learning, and open to opportunities to collaborate, create, and grow.</p>
+    </td>
+    <td width="42%" valign="middle" align="center">
       <img src="assets/developer-dark.svg" width="100%" alt="Illustration of Descellia typing on a laptop at a minimalist desk with coffee, a notebook, and flowers." />
     </td>
   </tr>

@@ -89,6 +89,7 @@
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
+<rect x=".5" y=".5" width="759" height="59" rx="30" fill="#161B22" stroke="#403638"/>
 <defs><clipPath id="c0"><rect class="r0" x="195.2" y="6" width="369.6" height="46"/></clipPath><clipPath id="c1"><rect class="r1" x="155.6" y="6" width="448.8" height="46"/></clipPath><clipPath id="c2"><rect class="r2" x="162.2" y="6" width="435.6" height="46"/></clipPath><clipPath id="c3"><rect class="r3" x="188.6" y="6" width="382.8" height="46"/></clipPath></defs>
 <g class="g0"><text clip-path="url(#c0)" x="195.2" y="39" font-family="'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="22" fill="#FFDDDD" xml:space="preserve">Learning how machines learn.</text><rect class="k0" x="567.8" y="17" width="2" height="27" rx="1" fill="#FFF4DE"/></g>
 <g class="g1" opacity="0"><text clip-path="url(#c1)" x="155.6" y="39" font-family="'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="22" fill="#FFDDDD" xml:space="preserve">Researching graph neural networks.</text><rect class="k1" x="607.4" y="17" width="2" height="27" rx="1" fill="#FFF4DE"/></g>

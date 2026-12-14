@@ -20,6 +20,8 @@ from brand import (
 )
 
 ASSETS = ROOT / "assets"
+# The profile uses one dark look in both GitHub themes. Add "light" to build light variants too.
+BUILD_THEMES = ("dark",)
 
 NAME = "Descellia Ng"
 SUBTITLE = "Computer Science Student · AI & Machine Learning Enthusiast"
@@ -329,6 +331,8 @@ def typing(theme: str) -> str:
     css.append("@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }")
     style = fonts_css({"mono": "".join(TYPING_LINES)}) + "\n".join(css)
     body = "<defs>" + "".join(defs) + "</defs>\n" + "\n".join(parts)
+    if theme == "dark":  # own background so it stays readable on any page color
+        body = f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="30" fill="#161B22" stroke="#403638"/>\n' + body
     return svg_doc(W, H, "Typing introduction", "Rotating lines: " + " ".join(TYPING_LINES), body, style)
 
 
@@ -386,7 +390,7 @@ def footer(theme: str) -> str:
              f'<stop offset=".45" stop-color="{BLUSH}" stop-opacity=".55"/><stop offset="1" stop-color="{IVORY}"/></linearGradient>'
         msg_c, sig_c = ROSE_BROWN, ESPRESSO
     else:
-        bg = '<linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161B22" stop-opacity="0"/>' \
+        bg = '<linearGradient id="fbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161B22"/>' \
              '<stop offset=".5" stop-color="#1D181B" stop-opacity=".9"/><stop offset="1" stop-color="#161B22"/></linearGradient>'
         msg_c, sig_c = BLUSH, "#FFF8F5"
     wav, wcss = waves(W, 194, theme, "f", count=3, amp=7)
@@ -418,7 +422,7 @@ def footer(theme: str) -> str:
 
 
 def build_core():
-    for th in ("light", "dark"):
+    for th in BUILD_THEMES:
         write(ASSETS / f"header-{th}.svg", header(th))
         write(ASSETS / f"typing-{th}.svg", typing(th))
         write(ASSETS / f"footer-{th}.svg", footer(th))
@@ -595,7 +599,7 @@ def developer(theme: str) -> str:
 
 
 def build_developer():
-    for th in ("light", "dark"):
+    for th in BUILD_THEMES:
         write(ASSETS / f"developer-{th}.svg", developer(th))
 
 
@@ -702,7 +706,11 @@ def journey(theme: str) -> str:
 @keyframes pulse {{ 0%, 100% {{ transform: scale(1); }} 50% {{ transform: scale(1.5); }} }}
 """
     desc = "; ".join(f"{a}, {b}: {c}" for a, b, c in JOURNEY)
-    return svg_doc(W, H, "My journey", desc, lines + "".join(items), style)
+    content = lines + "".join(items)
+    if theme == "dark":  # dark card so the timeline reads on light and dark pages
+        content = card(W + 40, H + 30, theme, f'<g transform="translate(20 14)">{content}</g>', "jc")
+        W, H = W + 40, H + 30
+    return svg_doc(W, H, "My journey", desc, content, style)
 
 
 # ---------------------------------------------------------------------------
@@ -918,7 +926,7 @@ def badge(key, label, bg, fg, glyph):
 
 
 def build_more():
-    for th in ("light", "dark"):
+    for th in BUILD_THEMES:
         write(ASSETS / f"neural-network-{th}.svg", neural_network(th))
         write(ASSETS / f"journey-{th}.svg", journey(th))
         write(ASSETS / f"toolkit-{th}.svg", toolkit(th))

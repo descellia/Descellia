@@ -1,16 +1,10 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" />
-  <img src="assets/header-light.svg" width="100%" alt="Descellia Ng. Computer Science Student · AI &amp; Machine Learning Enthusiast. Exploring intelligence through code, data, and research." />
-</picture>
+<img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student · AI &amp; Machine Learning Enthusiast. Exploring intelligence through code, data, and research." />
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/typing-dark.svg" />
-  <img src="assets/typing-light.svg" width="620" alt="Learning how machines learn. Researching graph neural networks. Evaluating large language models. Building reliable AI systems." />
-</picture>
+<img src="assets/typing-dark.svg" width="620" alt="Learning how machines learn. Researching graph neural networks. Evaluating large language models. Building reliable AI systems." />
 
 <br /><br />
 
@@ -29,25 +23,15 @@
   <tr>
     <td width="56%" valign="top">
 
-Hi, I'm Descellia, a Computer Science student at **Universitas Multimedia Nusantara** who likes understanding how intelligent systems work, and why they sometimes don't.
+Hi, I'm Descellia, a Computer Science student at **Universitas Multimedia Nusantara** focused on AI and machine learning.
 
-As an **LLM & Data Evaluation Intern at AI Rudder**, I review conversational AI, trace failures back to their root causes, and help make evaluation more consistent. My undergraduate research applies **Graph Attention Networks** to classify Internet Gaming Disorder risk on population graphs.
+I'm an **LLM & Data Evaluation Intern at AI Rudder**, and my thesis applies **GATv2** to Internet Gaming Disorder risk classification on population graphs.
 
-I care about AI that is reliable, interpretable, and genuinely useful. Outside of AI, I also enjoy front-end development and UI/UX design.
-
-**Right now**<br />
-✧ Evaluating LLM and conversational AI outputs<br />
-✧ Writing my thesis on GATv2 and population graphs<br />
-✧ Learning how to make LLM judges more trustworthy
-
-**Open to** internships, research collaborations, and conversations about AI evaluation and machine learning.
+**Open to** internships and research collaborations in AI evaluation and machine learning.
 
   </td>
     <td width="44%" valign="middle" align="center">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/developer-dark.svg" />
-        <img src="assets/developer-light.svg" width="100%" alt="Illustration of Descellia typing on a laptop at a minimalist desk with coffee, a notebook, and flowers." />
-      </picture>
+      <img src="assets/developer-dark.svg" width="100%" alt="Illustration of Descellia typing on a laptop at a minimalist desk with coffee, a notebook, and flowers." />
     </td>
   </tr>
 </table>
@@ -83,10 +67,7 @@ print(me.mindset())
 
 ## Technical Toolkit
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg" />
-  <img src="assets/toolkit-light.svg" width="100%" alt="Languages: Python, R, Java, Kotlin, PHP, JavaScript, SQL. AI and machine learning: PyTorch Geometric, scikit-learn, Hugging Face, FAISS, NLTK. Data and visualization: pandas, NumPy, Jupyter, Plotly, Power BI, Tableau, Looker Studio. Web development: Laravel, Livewire, Tailwind CSS, HTML5, CSS, MySQL. Tools: Git, GitHub, VS Code, Figma, LaTeX, n8n, Android Studio." />
-</picture>
+<img src="assets/toolkit-dark.svg" width="100%" alt="Languages: Python, R, Java, Kotlin, PHP, JavaScript, SQL. AI and machine learning: PyTorch Geometric, scikit-learn, Hugging Face, FAISS, NLTK. Data and visualization: pandas, NumPy, Jupyter, Plotly, Power BI, Tableau, Looker Studio. Web development: Laravel, Livewire, Tailwind CSS, HTML5, CSS, MySQL. Tools: Git, GitHub, VS Code, Figma, LaTeX, n8n, Android Studio." />
 
 <details>
 <summary>Plain-text list</summary>
@@ -107,10 +88,7 @@ print(me.mindset())
 <table>
   <tr>
     <td width="50%" valign="top">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/projects/gatv2-dark.svg" />
-        <img src="assets/projects/gatv2-light.svg" width="100%" alt="Abstract graph with attention edges" />
-      </picture>
+      <img src="assets/projects/gatv2-dark.svg" width="100%" alt="Abstract graph with attention edges" />
       <h3>IGD Risk Classification with GATv2</h3>
       <sub>Undergraduate thesis · in progress · not public yet</sub>
       <p>Classifies questionnaire-defined Internet Gaming Disorder risk on a population graph built from respondents' demographic and gaming-activity similarity, using gaming disorder and self-reported neuropsychological indicators as node features. GATv2 is compared with GCN and tabular baselines under the same evaluation protocol.</p>
@@ -118,10 +96,7 @@ print(me.mindset())
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/llm-as-a-judge-dialogue-qc">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/projects/llm-judge-dark.svg" />
-          <img src="assets/projects/llm-judge-light.svg" width="100%" alt="Chat bubbles next to a rubric card" />
-        </picture>
+        <img src="assets/projects/llm-judge-dark.svg" width="100%" alt="Chat bubbles next to a rubric card" />
       </a>
       <h3><a href="https://github.com/descellia/llm-as-a-judge-dialogue-qc">LLM-as-a-Judge Dialogue QC</a></h3>
       <sub>Internship project · public repository</sub>
@@ -132,10 +107,7 @@ print(me.mindset())
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/vendor-data-enrichment-rag">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/projects/rag-dark.svg" />
-          <img src="assets/projects/rag-light.svg" width="100%" alt="Documents flowing into retrieval and a ranked list" />
-        </picture>
+        <img src="assets/projects/rag-dark.svg" width="100%" alt="Documents flowing into retrieval and a ranked list" />
       </a>
       <h3><a href="https://github.com/descellia/vendor-data-enrichment-rag">Vendor Data Enrichment RAG</a></h3>
       <sub>Internship project · public repository</sub>
@@ -144,10 +116,7 @@ print(me.mindset())
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/dreamore-mobile-app-design">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/projects/dreamore-dark.svg" />
-          <img src="assets/projects/dreamore-light.svg" width="100%" alt="Phone with a crescent moon and stars" />
-        </picture>
+        <img src="assets/projects/dreamore-dark.svg" width="100%" alt="Phone with a crescent moon and stars" />
       </a>
       <h3><a href="https://github.com/descellia/dreamore-mobile-app-design">Dreamore</a></h3>
       <sub>HCI project · UI/UX case study</sub>
@@ -174,44 +143,29 @@ print(me.mindset())
   </tr>
 </table>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/neural-network-dark.svg" />
-  <img src="assets/neural-network-light.svg" width="100%" alt="Decorative animated network of nodes. It illustrates research interests and is not a diagram of a specific model." />
-</picture>
+<img src="assets/neural-network-dark.svg" width="100%" alt="Decorative animated network of nodes. It illustrates research interests and is not a diagram of a specific model." />
 
 ## My Journey
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg" />
-  <img src="assets/journey-light.svg" width="700" alt="Computer Science at Universitas Multimedia Nusantara, expected to graduate in 2027. Web development projects: Koffnes Cafe, Todora, and Seat Management. MDM Data Analyst Intern at Kawan Lama Group: vendor data enrichment and KBLI classification with RAG. LLM and Data Evaluation Intern at AI Rudder: conversation QC, root cause analysis, and LLM-as-a-Judge. Undergraduate thesis on GATv2 for IGD risk classification, in progress." />
-</picture>
+<img src="assets/journey-dark.svg" width="700" alt="Computer Science at Universitas Multimedia Nusantara, expected to graduate in 2027. Web development projects: Koffnes Cafe, Todora, and Seat Management. MDM Data Analyst Intern at Kawan Lama Group: vendor data enrichment and KBLI classification with RAG. LLM and Data Evaluation Intern at AI Rudder: conversation QC, root cause analysis, and LLM-as-a-Judge. Undergraduate thesis on GATv2 for IGD risk classification, in progress." />
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## GitHub Analytics
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/analytics-dark.svg" />
-  <img src="https://raw.githubusercontent.com/descellia/descellia/output/analytics-light.svg" width="100%" alt="GitHub analytics: contributions, commits, pull requests and issues, public repositories, stars, contribution streak, and language mix by bytes in public repositories. Updated daily by GitHub Actions." />
-</picture>
+<img src="https://raw.githubusercontent.com/descellia/descellia/output/analytics-dark.svg" width="100%" alt="GitHub analytics: contributions, commits, pull requests and issues, public repositories, stars, contribution streak, and language mix by bytes in public repositories. Updated daily by GitHub Actions." />
 
 <sub>Generated daily from the GitHub API by <a href="https://github.com/descellia/descellia/blob/main/.github/workflows/profile-assets.yml">a GitHub Action</a>. The language mix shows code bytes in public repositories, not skill level.</sub>
 
 ### Contribution Activity
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/github-contribution-grid-snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/descellia/descellia/output/github-contribution-grid-snake.svg" width="100%" alt="Animated snake moving across the contribution graph of the last year." />
-</picture>
+<img src="https://raw.githubusercontent.com/descellia/descellia/output/github-contribution-grid-snake-dark.svg" width="100%" alt="Animated snake moving across the contribution graph of the last year." />
 
 <details>
 <summary><b>❀ Contribution garden</b></summary>
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/garden-dark.svg" />
-  <img src="https://raw.githubusercontent.com/descellia/descellia/output/garden-light.svg" width="100%" alt="Contribution garden: one plant per week of the last year. Taller plants mean more contributions; flower color follows GitHub's contribution level." />
-</picture>
+<img src="https://raw.githubusercontent.com/descellia/descellia/output/garden-dark.svg" width="100%" alt="Contribution garden: one plant per week of the last year. Taller plants mean more contributions; flower color follows GitHub's contribution level." />
 
 Each plant is one week of the last year. Its height grows with that week's contributions, and the flower color follows GitHub's own contribution level. A small dot marks a quiet week.
 
@@ -229,7 +183,4 @@ I'm always open to thoughtful conversations, research collaborations, and opport
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" />
-  <img src="assets/footer-light.svg" width="100%" alt="Thank you for stopping by. Descellia Ng." />
-</picture>
+<img src="assets/footer-dark.svg" width="100%" alt="Thank you for stopping by. Descellia Ng." />

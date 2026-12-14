@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 46" width="176" height="46" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">LinkedIn</title>
+<desc id="d">LinkedIn badge</desc>
+<style>
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; src: url(data:font/woff2;base64,d09GMgABAAAAAAOQAA8AAAAABrQAAAM5AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4FgHDAGYD9TVEFUKgBkEQgKhRSEJQE2AiQDJAsUAAQgBT4HIAwHGy0FIAaeJ7zeP3cy2c1uKmFKKLXzauRV8Bc5839NvWu9s//tKsUPyyRWjXsDm+XzAQ9sBOXR1qaz8QQHAq3bJO0JhAa6NPCoZx4BklSgLrpx09adyTVoejCaXMOCIaPINXrApLHkQgNYiwAyakgwFg8QQNAoPAQPxWA0MJZ5xIiDIPsxbvsDwfZb9rI7UAhCHBAUMdyA1ziI6KGg18FFE2tRLEM5HDxLIV9zdL4KOlvrFeoaLrhZ9ClgkxvRQyqpZYhTeAGdmrdpQUQBxnqd/zsEXmfVHRAAbdwIKIBGEDwEyIIAeVBThw2fJAAKARBfXQNAAQ6QBQcBsqBpD2QgAw5QgBa0ZggjGMVYa40afDv7pb1kL9jddofdbrciIBqiWEt6PDEjE5ATuAiSG9xdA5AWQXBQKAQFGppYhgyxfHok/RwxXzIzY0F/pj/9el56xoSvvy3z33nDT3ntLea9+WrXlDfekPmvv54MX32Vea+9NsBNuv70ROr1RuekZEQzZA5+o1uXVz8MJD0zxWdawvf8mX5sVNrhI9KM1Bnd+a/f1XyVrvPfqI+wAjpDwle+fhSYoNG8Ne1NewdMamlagqCpaQonNTQNmdqmNgiMMWBKBVMBBmVMmXopU4pki5giTAFTYMqkXCYXEW70kyX9P+/GrI+pnXfjexuny559M/how9ZtL24YJXtTR6nXNk57Y8CU7tV2jxhZbdfE7r0HzO5bKxo4qGY0vc/oy7/nO/ILbsSUvPv+WBn+s+/0Uv3T6t2Hvt4xIW/a2z905+T01IUbVl84tW/12bDHvLaFWn7XrM5alZr+9wtfXCCp333vp/fSZ3nX/GQIKRr9Oj6Ml92T+0HuejviHlO9ymlnVgoGt+harkfe5s1Lzxm0qnY48oMXFm2Ztr1dr5mlU9LMKt7rI/NGu7xfAYAAen7zdzus3d4vfe3fPCf+IsA7Fw4sAvj8ucMFaG8/dnEvI8RQAAi8iZr7KAF5My7sRy5x2PpIVSTSpTf3Mu31uQT1EFUI9SeEsgYQIEEV0gIg6CyHUjiITqDwILQJpME7x8cDGjKO0QymG0MYwTCGMwnnlxlUCWm/JHbxKb0S) format('woff2'); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<rect x=".75" y=".75" width="174.5" height="44.5" rx="23" fill="#FFDDDD" stroke="#C99A9A" stroke-width="1.1"/>
+<g transform="translate(20 12) scale(.92)"><g color="#524343"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="7.6" cy="7.6" r="1.4" fill="currentColor"/><path d="M7.6,10.6 v6.6 M11.6,17.2 v-6.6 M11.6,13.4 c0,-1.9 1.2,-2.9 2.8,-2.9 c1.6,0 2.4,1 2.4,2.9 v3.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></g></g>
+<text x="54" y="29.5" font-family="'Manrope', 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700" font-size="15.5" fill="#524343" letter-spacing=".2">LinkedIn</text>
+
+</svg>

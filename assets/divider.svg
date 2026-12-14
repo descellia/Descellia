@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 48" width="1000" height="48" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+<title id="t">Section divider</title>
+<desc id="d"></desc>
+<style>
+
+.fl { transform-box: fill-box; transform-origin: center; animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.shine { animation: shine 7s ease-in-out infinite; }
+@keyframes shine { 0% { transform: translateX(0); opacity: 0; } 15% { opacity: .9; } 45% { transform: translateX(270px); opacity: 0; } 55% { transform: translateX(412px); opacity: 0; } 70% { opacity: .9; } 100% { transform: translateX(680px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<defs>
+  <linearGradient id="dl" x1="0" x2="1"><stop offset="0" stop-color="#E8C4C4" stop-opacity="0"/><stop offset=".7" stop-color="#E8C4C4"/><stop offset="1" stop-color="#C99A9A"/></linearGradient>
+  <linearGradient id="dr" x1="0" x2="1"><stop offset="0" stop-color="#C99A9A"/><stop offset=".3" stop-color="#E8C4C4"/><stop offset="1" stop-color="#E8C4C4" stop-opacity="0"/></linearGradient>
+  <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#FFF4DE" stop-opacity="0"/><stop offset=".5" stop-color="#FFF4DE"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></linearGradient>
+</defs>
+<path d="M120,24 C300,17 380,31 468,24" fill="none" stroke="url(#dl)" stroke-width="1.3"/>
+<path d="M532,24 C620,17 700,31 880,24" fill="none" stroke="url(#dr)" stroke-width="1.3"/>
+<rect class="shine" x="120" y="22" width="80" height="4" fill="url(#shine)" opacity=".9"/>
+<circle cx="478" cy="24" r="2" fill="#C99A9A"/><circle cx="522" cy="24" r="2" fill="#C99A9A"/>
+<g class="fl"><ellipse cx="500" cy="17.95" rx="4.62" ry="6.6" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(0.0 500 24)"/><ellipse cx="500" cy="17.95" rx="4.62" ry="6.6" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(72.0 500 24)"/><ellipse cx="500" cy="17.95" rx="4.62" ry="6.6" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(144.0 500 24)"/><ellipse cx="500" cy="17.95" rx="4.62" ry="6.6" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(216.0 500 24)"/><ellipse cx="500" cy="17.95" rx="4.62" ry="6.6" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(288.0 500 24)"/><circle cx="500" cy="24" r="3.08" fill="#FFF4DE"/></g>
+
+</svg>

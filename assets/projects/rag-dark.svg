@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Vendor data enrichment RAG cover</title>
+<desc id="d">Documents flow into a retrieval step that returns a ranked list of candidates.</desc>
+<style>
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; src: url(data:font/woff2;base64,d09GMgABAAAAAAQEABAAAAAAB0wAAAOsAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbIBwqBmA/U1RBVF4AfBEICoYkhQsBNgIkAzgLHgAEIAVyByAMBxt9BWAehXEzfVlFE9OrdNGC56mufL+6ZzJTtYDSG4EdWMfFKYSv4ELXUCf1X/7l+xErCbtH/4M3PrIoU6USSqjM9ML07NJCffq/DLbwxOX4x7QHe1tL6FHnbFgU/UU/KLCAEwxw0hQMF8nEKKF0WxFUGXcPQZxOf90NAoQAAAqFYCP4CSAIoEkhDenSTaSCNGwADwAggMahBoqwWM7sCUE3FNIAdttquKzHB2qlGg7Q29kuY+mWDoCCIGq0+BO9OgFwnwyuWX//F4H1V+oAAqAcVQFk4EMQAiggBgvIQS2bNh+kgBmLiZMKR/CTRC0UoMSW9SBjAXkIWMG+uh0AZH8EAAKAAqz2sTiUzfRvEUcEFn4ymMAMc9hw4idImFPPg8Sn8D7Zb4/ddtlpi802GQyF6gTxEA4Zxv4UIAL4AFITiLkTsFCb8SCY8EJAbMtKNUk6PUyHx0Vnh4QYX6g9MdQ3eVbWkJUlUlBqjBS81CuLUnRpqVlVjNKi4/OLhq4qFdErn5P/YgKxLJFj5evFEEJ+sVt7lm6KikaFw5LaCkKHyKrdExmmc0dfr+Rb3WjHiLFLPXK5ZKt8iRhLS6gyhPa2wJSdf8cYjM8kg2uH6IpQsaxZGpExWuUzHz/WjNhzIXHXpfRRmaMnLNyVgntm1R3yb88ClzWy4nDFmIatIxP/tVu1wp/gsElakXhKQ+83b3zZoiFuZOjTui1Saiwuooprbblf2oxm93OQfKJbslu3YUv7G7WDHcf39Jonljo0MUmEv8qEiLpPzsAa6/2bPDKty2JZA6MOI/b4GGbjsmT2X3LP1ZrSyKEmReW06c9m0sRtDpqJi2aOE0ZzImfohgV6Wl5bOzjBHreNW/bg0DgT2dBJQLtnhSddu+iGS6QBt66B3fH+X0z0RLW68sTF42hteaVIJ9KLNLNOU5W+CI+zhocQG5lhvrtEyGauu7t2jdxV5VZ1bj+65PJ5rfromG8npQEqXVy6wADvn9pB51H13AfHecitfkft5ZkDy8oVVVWK8jI5JDj4AD+h4ahqaJCwQAQwBFC1rSDlYkuenEQA1cyOnfC6Ylx4m98By3oHUPny6E6nW/H8B2len6L14EcBIPCGCzU8jf9fMwdBw7BUqDcABmhAi9BAOeBBBpDHVwDgNQKEUReLOFRjN6D10YlExA6OwgBIBEIIm7UTQDiS1I1A4+C+YyAUkhNqYGgL/LB5gvAJQnBiYwoFHlwQ3CQCgBfdgKDt6+Lt9ho=) format('woff2'); }
+.tw { transform-box: fill-box; transform-origin: center; animation: twinkle 5s ease-in-out infinite; }
+.tw1 { animation-duration: 4.6s; } .tw2 { animation-duration: 6.2s; animation-delay: -1.4s; }
+.tw3 { animation-duration: 7.4s; animation-delay: -3s; } .tw4 { animation-duration: 5.4s; animation-delay: -2.2s; }
+@keyframes twinkle { 0%, 100% { opacity: .95; transform: scale(1); } 50% { opacity: .35; transform: scale(.62) rotate(25deg); } }
+.f0 { animation: flow 3.6s linear 0.0s infinite; }
+.f1 { animation: flow 3.6s linear -1.2s infinite; }
+.f2 { animation: flow 3.6s linear -2.4s infinite; }
+@keyframes flow { to { stroke-dashoffset: 0; } }
+.rank { transform-box: fill-box; transform-origin: left; animation: rank 3.6s ease-in-out infinite; }
+@keyframes rank { 0%, 100% { transform: scaleX(.85); } 50% { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<defs>
+  <linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161B22"/><stop offset="1" stop-color="#1E1A1D"/></linearGradient>
+  <radialGradient id="cro"><stop offset="0" stop-color="#FFDDDD" stop-opacity=".12"/><stop offset="1" stop-color="#FFDDDD" stop-opacity="0"/></radialGradient>
+  <clipPath id="crc"><rect width="480" height="240" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#crc)">
+  <rect width="480" height="240" fill="url(#crg)"/>
+  <circle cx="413" cy="29" r="202" fill="url(#cro)"/>
+  <rect x="44" y="70" width="96" height="120" rx="12" fill="#2A2225" stroke="#403638"/><rect x="58" y="86" width="96" height="120" rx="12" fill="#2A2225" stroke="#403638"/><rect x="72" y="102" width="96" height="120" rx="12" fill="#2A2225" stroke="#C99A9A"/><line x1="88" y1="124" x2="150" y2="124" stroke="#856565" stroke-width="4" stroke-linecap="round"/><line x1="88" y1="138" x2="128" y2="138" stroke="#856565" stroke-width="4" stroke-linecap="round"/><line x1="88" y1="152" x2="150" y2="152" stroke="#856565" stroke-width="4" stroke-linecap="round"/><line x1="88" y1="166" x2="128" y2="166" stroke="#856565" stroke-width="4" stroke-linecap="round"/><line x1="88" y1="180" x2="150" y2="180" stroke="#856565" stroke-width="4" stroke-linecap="round"/><path d="M168,110 C210,110 222,140 262,140" fill="none" stroke="#856565" stroke-width="1.4"/><path class="flow f0" d="M168,110 C210,110 222,140 262,140" fill="none" stroke="#FFDDDD" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 140" stroke-dashoffset="148"/><path d="M168,140 C210,140 222,140 262,140" fill="none" stroke="#856565" stroke-width="1.4"/><path class="flow f1" d="M168,140 C210,140 222,140 262,140" fill="none" stroke="#FFDDDD" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 140" stroke-dashoffset="148"/><path d="M168,170 C210,170 222,140 262,140" fill="none" stroke="#856565" stroke-width="1.4"/><path class="flow f2" d="M168,170 C210,170 222,140 262,140" fill="none" stroke="#FFDDDD" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 140" stroke-dashoffset="148"/><circle cx="282" cy="140" r="24" fill="#FFDDDD" stroke="#C99A9A" stroke-width="1.4"/><circle cx="279" cy="137" r="9" fill="none" stroke="#524343" stroke-width="2"/><line x1="285.5" y1="143.5" x2="292" y2="150" stroke="#524343" stroke-width="2.4" stroke-linecap="round"/><rect x="326" y="92" width="128" height="22" rx="11" fill="#FFDDDD" stroke="#C99A9A"/><rect class="rank" x="336" y="100" width="96" height="6" rx="3" fill="#524343" opacity="1"/><rect x="326" y="124" width="128" height="22" rx="11" fill="#2A2225" stroke="#403638"/><rect class="" x="336" y="132" width="77" height="6" rx="3" fill="#856565" opacity="0.7"/><rect x="326" y="156" width="128" height="22" rx="11" fill="#2A2225" stroke="#403638"/><rect class="" x="336" y="164" width="64" height="6" rx="3" fill="#856565" opacity="0.7"/><rect x="326" y="188" width="128" height="22" rx="11" fill="#2A2225" stroke="#403638"/><rect class="" x="336" y="196" width="48" height="6" rx="3" fill="#856565" opacity="0.7"/>
+<rect x="20" y="18" width="150" height="26" rx="13" fill="#2A2225" stroke="#403638"/>
+<text x="32" y="36" font-family="'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#FFDDDD">rag · retrieval</text>
+</g>
+<rect x=".5" y=".5" width="479" height="239" rx="24" fill="none" stroke="#403638"/>
+
+</svg>

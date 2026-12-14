@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">DN monogram</title>
+<desc id="d">Personal monogram of Descellia Ng: the letters D and N in an italic serif inside a blush pink circle.</desc>
+<style>
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 500; src: url(data:font/woff2;base64,d09GMgABAAAAAANgABAAAAAABagAAAMFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbIBwwBmA/U1RBVEAARBEICoQsg2YBNgIkAxALCgAEIAVaByAMBxtCBFFUDhYgPhJyE62fxNZClCFK3Bm+Kcd4+G8c9PfNzIJMQiQTK4BMR6nv2SSEvFsB/B93huw04F2gQp8C9CRgsiZjbbd288ip2hsv8Ccs4nsg5wO2dr5SU2tqd6MHXBzYbDbxgdh0Ti81PqYKtLAdvkv2AgLNASEkIQSa6q6nmDx19jyNFagVEGhqkCGy5H3tl+ZtWafnurBtG/SUg5ZLPIq/GpAOp0X1j1nmGGMj2AgfgR2EXz0+2S69zc09/15RZoQQAmJ32ozeshAaS2gvob+0c+WqbQH5AqYSWKFoneq2jL9lwBBIF4lmLuFmYX6nGIbGGkvobbK5tY7B+qber/Pi1fGoVSu3kG4KDdzFV5BXNZVkyj3E4SgEgCNQJBg8yPoVUHO9IRf4TEsYes6kD/DiQmHvxhCFQlAYcB3zAZ6Sig/yS3d0BdIWAtxD5yfWvapuQNU+qCqD1ePdQgH9U150AKuP9vj62vMKTO/q21uf4Zs5ULUs7NszGxY/tyoEFoDxdKeAn2fpSHjsti2JACnfgVlYXQqqFkHVfBgSMDynNpeYf7ouimJB9psIxL4dW7a4Blgpi7i1uJlYKzOi29ipbTSXksD64OpWdqp/O2KDlARQXRDrVka4CDTNkfKHVoaura4GHoaa5e5I+GebmSG09LdvCzH0MnJpCdGzMkR9ZH5rPMJV48FSsMj7v6PbSb6fAoaC4QlHhPcFgkuctStoPhR769wIz0wlU7plurlrKSOwm5ws5+Okrq+UkOu8k9uGeidLyvoWlnmWmUann+Oh99PXHQG8rqDftkzN04DnaT5fzTw/l80NCEy33SzY6fKrxl/mvZb1DxyJNqe78t5sZ4f9f6Rd1JMUEzufWf0ihG74X+OcP8KLZdnH4c11Ix7x71u6lZ5JGkoguMofSEdFfZpu5Y9uQLbEE5HWaSIKG/j8sGCGpkX6sVWMkUVpImmOy44MNkObgy1/UGczbLPYOqsttdByq620yjZzLLfMatutl6n/U88ZAelbUffdKMcAAAAA) format('woff2'); }
+.mono-ring { animation: draw 2.6s cubic-bezier(.65,0,.35,1) both; }
+.mono-text { animation: fadein 2.2s ease-out .5s both; }
+@keyframes draw { from { stroke-dashoffset: 534.1; } to { stroke-dashoffset: 0; } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+.tw { transform-box: fill-box; transform-origin: center; animation: twinkle 5s ease-in-out infinite; }
+.tw1 { animation-duration: 4.6s; } .tw2 { animation-duration: 6.2s; animation-delay: -1.4s; }
+.tw3 { animation-duration: 7.4s; animation-delay: -3s; } .tw4 { animation-duration: 5.4s; animation-delay: -2.2s; }
+@keyframes twinkle { 0%, 100% { opacity: .95; transform: scale(1); } 50% { opacity: .35; transform: scale(.62) rotate(25deg); } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<defs><radialGradient id="halo"><stop offset="0" stop-color="#FFF4DE"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></radialGradient></defs>
+<circle cx="120" cy="120" r="118" fill="url(#halo)"/>
+
+<g>
+  <circle cx="120" cy="120" r="78" fill="#FFDDDD"/>
+  <circle cx="120" cy="120" r="74" fill="none" stroke="#FFF4DE" stroke-width="1"/>
+  <circle class="mono-ring" cx="120" cy="120" r="85" fill="none" stroke="#C99A9A" stroke-width="1.1"
+     stroke-dasharray="534.1" stroke-dashoffset="0" transform="rotate(-90 120 120)"/>
+  <text class="mono-text" x="120" y="148.07999999999998" text-anchor="middle" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif"
+     font-style="italic" font-weight="500" font-size="79.6" fill="#524343" letter-spacing="-1">DN</text>
+  <path class="tw tw1" d="M180.84,43.559999999999995 Q184.272,55.727999999999994 196.44,59.16 Q184.272,62.592 180.84,74.75999999999999 Q177.40800000000002,62.592 165.24,59.16 Q177.40800000000002,55.727999999999994 180.84,43.559999999999995 Z" fill="#C99A9A" opacity="1"/>
+</g>
+
+</svg>

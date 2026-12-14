@@ -1,0 +1,3 @@
+# Used by build_assets.py and generate_profile_assets.py (font subsetting into SVGs)
+fonttools==4.67.0
+brotli==1.2.1

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 46" width="176" height="46" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Email</title>
+<desc id="d">Email badge</desc>
+<style>
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 700; src: url(data:font/woff2;base64,d09GMgABAAAAAANcAA8AAAAABhwAAAMCAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4EsHDAGYD9TVEFUKgBUEQgKhEyEAwE2AiQDHAsQAAQgBT4HIAwHG78EAI7TDfXDEkNcg+c/u777qqs9/3tlZJCRSYOlM4Z76vhx731lO2ngjdCbGWFmJjYy7f+/+dpYWHYfP2qJh7psY3Fg8QQPLIKlnYTH/2Bri//z1du/0kVe3uscaUEECChPXXTjpsHRkLNPPSmGnANIThHkHJpRVQo50QA/RW5IP1IKHkyERskFD0X1LwINaY3GRvMKQbDBNiEHhcJylTjs63xxacpi0Zlu3kz5vLVlXuul6io22Jn6JLDeNv0tFdVCYBRuvk3zkADYSX6GeW3/HwSvreoICICubu8E8qMRBA8BMhEgN2rCgPwqCoBCACRUVwFQgAVkYiFAJpr6QAQPhSY/TejFIIYZAx5i6NPMV3PV7DKbzUYkayzGkPJjLgDJQFbgOIgPAGgAkhAUCsECDYgUztSdTHfSQ8lgcleHU9IgWaWM9Fr8GJdZiUSHBO2x7VM8WBxt2/4pES6JtTv1gA6kTjTafslTIt+JJ2kXjUYrn709ycxbsSkSMtEPvXBKOGkKY1ZsGqV9XGL05NNUhTqpmZWeZfLA7dHViVdbfziGW1AViIFAfNEXVXmip+iMtYEgVocaCyyPiBFLJ3os6ZV0WFhUYf5Dr5JgTpZi79z9e6qPw2+NDQe/XMozbiE+cigh1LqpKDFG5s7bVd/PPYIVYwEj+hXUB/R6SSLfGhfr+953o/+1W+XCy3B807G7n0WaV10M7XUaWengHXVs0uOLBPCLWVPiEYKd2bG/QsWnBmsh0K/f/HqTkvm6+q/q7MS+/mucN50es3JESVOqY5KNbX+/QlcY0X9zL6346OTxxIOe9aF6rEXe/43LKkqa05JLm3OK/Ary1vbTS+sXc8P3y24BQAA9qzllf7Z9acza/zzLfQzw6vz+LgC+PjiUn5bmo7Pcvo7goAAQeOKR69wQ6OtE1su0a9/mtl7NUj2TlqoCO8mMkC+WlYBgl+okNQiaWJREXrSPwoO9TiCC96dCPKAhIxhKXzrQj0EMYCBjsQDAbKUiyF4UM+8kfRkAAAA=) format('woff2'); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<rect x=".75" y=".75" width="174.5" height="44.5" rx="23" fill="#FFF4DE" stroke="#C99A9A" stroke-width="1.1"/>
+<g transform="translate(20 12) scale(.92)"><g color="#524343"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.5,6.5 L12,13 L20.5,6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></g></g>
+<text x="54" y="29.5" font-family="'Manrope', 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700" font-size="15.5" fill="#524343" letter-spacing=".2">Email</text>
+
+</svg>

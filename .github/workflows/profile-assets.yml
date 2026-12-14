@@ -1,0 +1,87 @@
+# Generates the data-driven images used by README.md and publishes them to the
+# `output` branch (source files on `main` are never overwritten):
+#   - github-contribution-grid-snake(.svg / -dark.svg)  Platane/snk
+#   - analytics-light/dark.svg, garden-light/dark.svg    scripts/generate_profile_assets.py
+#
+# Only GITHUB_TOKEN is used. Pushes made with GITHUB_TOKEN do not trigger other
+# workflows, so this cannot loop.
+
+name: Profile assets
+
+on:
+  schedule:
+    - cron: "17 20 * * *"   # daily at 03:17 WIB (UTC+7)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_profile_assets.py"
+      - "scripts/brand.py"
+      - ".github/workflows/profile-assets.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Generate contribution snake
+        id: snake
+        continue-on-error: true
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#856565&color_dots=#FFF9F7,#FFF4DE,#FFDDDD,#E8C4C4,#C99A9A
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#FFF4DE&color_dots=#161B22,#403638,#856565,#C99A9A,#FFDDDD
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Generate analytics and contribution garden
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pip install --quiet -r scripts/requirements.txt
+          python scripts/generate_profile_assets.py --user "${{ github.repository_owner }}" --out dist
+
+      - name: Publish to the output branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(dist/*.svg)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::warning::Nothing was generated; keeping the published assets."
+            exit 0
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin output >/dev/null; then
+            git clone --quiet --depth 1 --branch output \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" out
+          else
+            mkdir out && git -C out init --quiet -b output
+            git -C out remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          cp "${files[@]}" out/
+          cd out
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Assets unchanged; nothing to publish."
+            exit 0
+          fi
+          git commit --quiet -m "Update generated profile assets"
+          git push --quiet origin HEAD:output

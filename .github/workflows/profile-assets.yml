@@ -54,15 +54,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python -m pip install --quiet -r scripts/requirements.txt
-          python scripts/generate_profile_assets.py --user "${{ github.repository_owner }}" --out dist
+          python scripts/generate_profile_assets.py --user "${{ github.repository_owner }}" --out generated
 
       - name: Publish to the output branch
+        if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(dist/*.svg)
+          files=(dist/*.svg generated/*.svg)  # dist/ is written by the snk container (root-owned)
           if [ ${#files[@]} -eq 0 ]; then
             echo "::warning::Nothing was generated; keeping the published assets."
             exit 0

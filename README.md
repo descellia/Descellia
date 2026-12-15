@@ -141,10 +141,6 @@ print(me.mindset())
 
 <img src="assets/neural-network-dark.svg" width="100%" alt="Decorative animated network of nodes. It illustrates research interests and is not a diagram of a specific model." />
 
-## My Journey
-
-<img src="assets/journey-dark.svg" width="700" alt="Computer Science at Universitas Multimedia Nusantara, expected to graduate in 2027. Web development projects: Koffnes Cafe, Todora, and Seat Management. MDM Data Analyst Intern at Kawan Lama Group: vendor data enrichment and KBLI classification with RAG. LLM and Data Evaluation Intern at AI Rudder: conversation QC, root cause analysis, and LLM-as-a-Judge. Undergraduate thesis on GATv2 for IGD risk classification, in progress." />
-
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## GitHub Analytics

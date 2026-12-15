@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student, AI &amp; Data Enthusiast. Exploring intelligence through code, data, and research." />
+  <img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student, Data &amp; AI Enthusiast, passionate about intelligent systems. Exploring intelligence through code, data, and research." />
   <br /><br />
   <a href="https://www.linkedin.com/in/descellia12"><img src="assets/icons/linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
   <a href="mailto:descelliiaa@gmail.com"><img src="assets/icons/email.svg" height="40" alt="Email descelliiaa@gmail.com" /></a>&nbsp;

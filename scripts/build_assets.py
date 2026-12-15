@@ -24,7 +24,7 @@ ASSETS = ROOT / "assets"
 BUILD_THEMES = ("dark",)
 
 NAME = "Descellia Ng"
-SUBTITLE = "Computer Science Student · AI & Machine Learning Enthusiast"
+SUBTITLE = "Computer Science Student · Data & AI Enthusiast"
 TAGLINE = "Exploring intelligence through code, data, and research."
 
 
@@ -1019,8 +1019,17 @@ def hero_constellation(nodes, edges, prefix, base_delay):
     return "".join(out), "\n".join(css)
 
 
+def text_width(font_file: str, text: str, size: float, letter_spacing: float = 0) -> float:
+    """Advance width of text in user units, from the font's own metrics."""
+    from fontTools.ttLib import TTFont as _TTFont
+    from brand import FONT_DIR
+    f = _TTFont(FONT_DIR / font_file)
+    cmap, hmtx, upm = f.getBestCmap(), f["hmtx"], f["head"].unitsPerEm
+    return sum(hmtx[cmap[ord(c)]][0] for c in text if ord(c) in cmap) * size / upm + letter_spacing * len(text)
+
+
 def header_v2() -> str:
-    W, H = 1000, 500
+    W, H = 1000, 528
     cx = W / 2
     # orbit emblem
     ox, oy, rx, ry, rot = cx, 112, 60, 27, -18
@@ -1032,8 +1041,13 @@ def header_v2() -> str:
     lnet, lcss = hero_constellation(left_nodes, left_edges, "hl", 0)
     rnet, rcss = hero_constellation(right_nodes, right_edges, "hr", 3)
     par, pcss = particles(12, (60, 40, 940, 460), "dark", "h2", 9)
-    tdefs, tbody, tcss = typing_block(HERO_LINES, cx, 446, 19, PINK, IVORY)
-    sub_l, sub_r = "Computer Science Student", "AI & Machine Learning Enthusiast"
+    tdefs, tbody, tcss = typing_block(HERO_LINES, cx, 474, 19, PINK, IVORY)
+    sub_l, sub_r = "Computer Science Student", "Data & AI Enthusiast"
+    sub_2 = "Passionate About Intelligent Systems"
+    gap = 26
+    w_l, w_r = text_width("Manrope-Medium.woff2", sub_l, 23, .3), text_width("Manrope-Medium.woff2", sub_r, 23, .3)
+    x_l = cx - (w_l + 2 * gap + w_r) / 2
+    x_star = x_l + w_l + gap
     sparks = (sparkle(282, 150, 7, INK, "tw tw2") + sparkle(748, 176, 6.5, INK, "tw tw3")
               + sparkle(330, 60, 3, INK, "tw tw1") + sparkle(690, 74, 3.5, INK, "tw tw4")
               + sparkle(70, 300, 3, INK, "tw tw3") + sparkle(940, 330, 3, INK, "tw tw2"))
@@ -1070,19 +1084,20 @@ def header_v2() -> str:
 {sparkle(ox + 64, oy - 30, 7, INK, 'tw tw1')}
 <!-- text -->
 <text x="{cx}" y="248" text-anchor="middle" font-family="{SERIF_STACK}" font-weight="600" font-size="86" fill="{INK}" letter-spacing=".5">{NAME}</text>
-<text x="{cx - 26}" y="312" text-anchor="end" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_l}</text>
-{sparkle(cx, 304, 7, INK, 'tw tw2')}
-<text x="{cx + 26}" y="312" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_r.replace('&', '&amp;')}</text>
-<text x="{cx}" y="364" text-anchor="middle" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="31" fill="{INK}">{TAGLINE}</text>
-<line x1="330" y1="400" x2="484" y2="400" stroke="url(#h2fadeL)" stroke-width="1.2"/>
-<line x1="516" y1="400" x2="670" y2="400" stroke="url(#h2fadeR)" stroke-width="1.2"/>
-{sparkle(cx, 400, 7, INK, 'tw tw3')}
+<text x="{x_l:.1f}" y="310" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_l}</text>
+{sparkle(round(x_star, 1), 302, 7, INK, 'tw tw2')}
+<text x="{x_star + gap:.1f}" y="310" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_r.replace('&', '&amp;')}</text>
+<text x="{cx}" y="344" text-anchor="middle" font-family="{SANS_STACK}" font-weight="500" font-size="19" fill="{PINK}" opacity=".82" letter-spacing=".4">{sub_2}</text>
+<text x="{cx}" y="396" text-anchor="middle" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="31" fill="{INK}">{TAGLINE}</text>
+<line x1="330" y1="432" x2="484" y2="432" stroke="url(#h2fadeL)" stroke-width="1.2"/>
+<line x1="516" y1="432" x2="670" y2="432" stroke="url(#h2fadeR)" stroke-width="1.2"/>
+{sparkle(cx, 432, 7, INK, 'tw tw3')}
 {tbody}
 """
     css = fonts_css({
         "serif-semibold": NAME,
         "serif-italic": TAGLINE,
-        "sans": sub_l + sub_r,
+        "sans": sub_l + sub_r + sub_2,
         "mono": "> " + "".join(HERO_LINES),
     }) + TWINKLE_CSS + lcss + rcss + pcss + tcss + f"""
 .orbiter {{ offset-path: path('{orbit_path}'); offset-rotate: 0deg; animation: orbit 9s linear infinite; }}
@@ -1094,8 +1109,8 @@ def header_v2() -> str:
 .amb1, .amb2 {{ animation: amb 18s ease-in-out infinite alternate; }} .amb2 {{ animation-duration: 23s; }}
 @keyframes amb {{ from {{ opacity: .7; transform: translate(0, 0); }} to {{ opacity: 1; transform: translate(-20px, 14px); }} }}
 """
-    return svg_doc(W, H, f"{NAME}, {sub_l}, {sub_r}",
-                   f"Banner with an orbit emblem, the name {NAME}, the subtitle {sub_l} and {sub_r}, the tagline "
+    return svg_doc(W, H, f"{NAME}, {sub_l}, {sub_r}, {sub_2}",
+                   f"Banner with an orbit emblem, the name {NAME}, the subtitle {sub_l}, {sub_r}, {sub_2}, the tagline "
                    f"{TAGLINE} and rotating lines: " + ". ".join(HERO_LINES) + ".", body, css)
 
 

@@ -950,36 +950,60 @@ HERO_LINES = [
 
 
 def typing_block(lines, cx, y, size, color, cursor_color, prefix="> ", pid="ty"):
-    """Rotating typed lines with a static prompt, centered on cx. Returns (defs, body, css)."""
+    """Rotating typed lines with a static prompt, centered on cx. Returns (defs, body, css).
+
+    Each character fades in at its own moment (opacity keyframes only), which works in
+    every browser that renders animated SVG, including Safari. Without motion the first
+    line is shown in full.
+    """
     cw = size * 0.6
-    type_s, hold_s, erase_s, gap_s = 1.6, 2.4, 0.7, 0.3
-    slot = type_s + hold_s + erase_s + gap_s
-    total = slot * len(lines)
-    defs, parts, css = [], [], []
+    char_t, hold_s, erase_t, gap_s = 0.06, 2.4, 0.025, 0.35
+    slots = [len(l) * char_t + hold_s + len(l) * erase_t + gap_s for l in lines]
+    total = sum(slots)
+    pct = lambda t: max(0.0, min(100.0, t / total * 100))  # noqa: E731
+    parts, css = [], []
+    start = 0.0
     for i, line in enumerate(lines):
         n = len(line)
         full = (len(prefix) + n) * cw
         x0 = cx - full / 2
         xl = x0 + len(prefix) * cw
-        tw = n * cw
-        p0, p1 = i * slot / total * 100, (i * slot + type_s) / total * 100
-        p2, p3 = (i * slot + type_s + hold_s) / total * 100, (i * slot + type_s + hold_s + erase_s) / total * 100
-        defs.append(f'<clipPath id="{pid}c{i}"><rect class="{pid}r{i}" x="{xl:.1f}" y="{y - size}" width="{tw:.1f}" height="{size * 1.6:.0f}"/></clipPath>')
-        hidden = "" if i == 0 else ' opacity="0"'
-        parts.append(
-            f'<g class="{pid}g{i}"{hidden}>'
-            f'<text x="{x0:.1f}" y="{y}" font-family="{MONO_STACK}" font-size="{size}" fill="{color}" opacity=".75" xml:space="preserve">{prefix}</text>'
-            f'<text clip-path="url(#{pid}c{i})" x="{xl:.1f}" y="{y}" font-family="{MONO_STACK}" font-size="{size}" fill="{color}" xml:space="preserve">{line}</text>'
-            f'<rect class="{pid}k{i}" x="{xl + tw + 4:.1f}" y="{y - size * .85:.1f}" width="1.6" height="{size * 1.15:.1f}" fill="{cursor_color}"/></g>')
-        css.append(f"""
-.{pid}r{i} {{ transform-box: fill-box; transform-origin: left center; animation: {pid}r{i} {total:.2f}s infinite; }}
-@keyframes {pid}r{i} {{ 0%, {p0:.3f}% {{ transform: scaleX(0); animation-timing-function: steps({n}, end); }} {p1:.3f}%, {p2:.3f}% {{ transform: scaleX(1); animation-timing-function: steps({n}, end); }} {p3:.3f}%, 100% {{ transform: scaleX(0); }} }}
-.{pid}g{i} {{ animation: {pid}g{i} {total:.2f}s infinite; }}
-@keyframes {pid}g{i} {{ 0%, {max(p0 - .01, 0):.3f}% {{ opacity: 0; }} {p0:.3f}%, {p3:.3f}% {{ opacity: 1; }} {p3 + .01:.3f}%, 100% {{ opacity: 0; }} }}
-.{pid}k{i} {{ animation: {pid}k{i} {total:.2f}s infinite, {pid}blink 1s step-end infinite; }}
-@keyframes {pid}k{i} {{ 0%, {p0:.3f}% {{ transform: translateX(-{tw:.1f}px); animation-timing-function: steps({n}, end); }} {p1:.3f}%, {p2:.3f}% {{ transform: translateX(0); animation-timing-function: steps({n}, end); }} {p3:.3f}%, 100% {{ transform: translateX(-{tw:.1f}px); }} }}""")
-    css.append(f"@keyframes {pid}blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0; }} }}")
-    return "".join(defs), "".join(parts), "\n".join(css)
+        t_typed = start + n * char_t
+        t_erase0 = t_typed + hold_s
+        t_end = t_erase0 + n * erase_t
+        first = i == 0
+        # prompt: visible for the whole slot
+        pcls = f"{pid}p{i}"
+        parts.append(f'<text class="{pcls}" x="{x0:.1f}" y="{y}" font-family="{MONO_STACK}" font-size="{size}" '
+                     f'fill="{color}" opacity="{".75" if first else "0"}" xml:space="preserve">{prefix.strip()}</text>')
+        css.append(f".{pcls}{{animation:{pcls} {total:.2f}s infinite}}"
+                   f"@keyframes {pcls}{{0%,{pct(start) - .01 if start else 0:.3f}%{{opacity:0}}{pct(start):.3f}%,{pct(t_end):.3f}%{{opacity:.75}}{pct(t_end) + .01:.3f}%,100%{{opacity:0}}}}")
+        for k, ch in enumerate(line):
+            if ch == " ":
+                continue
+            cls = f"{pid}{i}c{k}"
+            t_on = start + (k + 1) * char_t
+            t_off = t_end - k * erase_t
+            parts.append(f'<text class="{cls}" x="{xl + k * cw:.2f}" y="{y}" font-family="{MONO_STACK}" font-size="{size}" '
+                         f'fill="{color}" opacity="{1 if first else 0}">{ch.replace("&", "&amp;")}</text>')
+            css.append(f".{cls}{{animation:{cls} {total:.2f}s infinite step-end}}"
+                       f"@keyframes {cls}{{0%{{opacity:0}}{pct(t_on):.3f}%{{opacity:1}}{pct(t_off):.3f}%,100%{{opacity:0}}}}")
+        # cursor: jumps along with the typed characters
+        kcls = f"{pid}k{i}"
+        frames = [f"0%{{opacity:0;transform:translateX(0)}}"]
+        frames.append(f"{pct(start):.3f}%{{opacity:1;transform:translateX(0)}}")
+        for k in range(1, n + 1):
+            frames.append(f"{pct(start + k * char_t):.3f}%{{opacity:1;transform:translateX({k * cw:.1f}px)}}")
+        for k in range(n - 1, -1, -1):
+            frames.append(f"{pct(t_erase0 + (n - k) * erase_t):.3f}%{{opacity:1;transform:translateX({k * cw:.1f}px)}}")
+        frames.append(f"{pct(t_end) + .01:.3f}%,100%{{opacity:0;transform:translateX(0)}}")
+        cursor_x = xl + 3 if not first else xl + n * cw + 3
+        if first:
+            parts.append(f'<rect class="{kcls}s" x="{cursor_x - n * cw:.1f}" y="{y - size * .85:.1f}" width="1.6" height="{size * 1.15:.1f}" fill="{cursor_color}" opacity="0"/>')
+        parts.append(f'<rect class="{kcls}" x="{xl + 3:.1f}" y="{y - size * .85:.1f}" width="1.6" height="{size * 1.15:.1f}" fill="{cursor_color}" opacity="0"/>')
+        css.append(f".{kcls}{{animation:{kcls} {total:.2f}s infinite step-end}}@keyframes {kcls}{{{''.join(frames)}}}")
+        start += slots[i]
+    return "", "".join(parts), "\n".join(css)
 
 
 def hero_constellation(nodes, edges, prefix, base_delay):

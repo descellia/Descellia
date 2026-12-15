@@ -147,10 +147,6 @@ print(me.mindset())
 
 <sub>Generated daily from the GitHub API by <a href="https://github.com/descellia/descellia/blob/main/.github/workflows/profile-assets.yml">a GitHub Action</a>. The language mix shows code bytes in public repositories, not skill level.</sub>
 
-### Contribution Activity
-
-<img src="https://raw.githubusercontent.com/descellia/descellia/output/contribution-snake.svg" width="100%" alt="Animated snake travelling through one continuous contribution calendar covering the last three years." />
-
 <details>
 <summary><b>❀ Contribution garden</b></summary>
 <br />

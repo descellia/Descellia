@@ -1,6 +1,6 @@
 # Generates the data-driven images used by README.md and publishes them to the
 # `output` branch (source files on `main` are never overwritten):
-#   - analytics, contribution garden, and the three-year contribution snake
+#   - analytics and contribution garden
 #     (scripts/generate_profile_assets.py)
 #
 # Only GITHUB_TOKEN is used. Pushes made with GITHUB_TOKEN do not trigger other

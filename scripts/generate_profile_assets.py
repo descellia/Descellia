@@ -3,7 +3,6 @@
 Outputs (written to --out, default dist/):
     analytics-light.svg / analytics-dark.svg   overview, streak, and language mix
     garden-light.svg / garden-dark.svg         "Contribution Garden": one plant per week
-    contribution-snake.svg                     snake through the last three calendar years
 
 Usage in GitHub Actions:
     GITHUB_TOKEN=... python scripts/generate_profile_assets.py --user descellia --out dist
@@ -474,7 +473,6 @@ def main() -> int:
     a = ap.parse_args()
     if a.demo:
         user = demo_data()
-        years = demo_years()
     else:
         token = os.environ.get("GITHUB_TOKEN")
         if not token or not a.user:
@@ -482,7 +480,6 @@ def main() -> int:
             return 0
         try:
             user = fetch(a.user, token)
-            years = fetch_years(a.user, token)
         except RuntimeError as exc:
             print(f"::warning::{exc}. Keeping previously published assets.")
             return 0
@@ -492,7 +489,6 @@ def main() -> int:
     for th in ("light", "dark"):
         (out / f"analytics-{th}.svg").write_text(analytics(s, th), encoding="utf-8")
         (out / f"garden-{th}.svg").write_text(garden(s, th), encoding="utf-8")
-    (out / "contribution-snake.svg").write_text(snake_svg(years), encoding="utf-8")
     print(f"Generated analytics and garden for {s['first_day']}..{s['last_day']} "
           f"({s['total']} contributions, {len(s['langs'])} languages).")
     return 0

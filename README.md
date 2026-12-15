@@ -1,14 +1,10 @@
 <div align="center">
-
-<img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student, AI &amp; Machine Learning Enthusiast. Exploring intelligence through code, data, and research." />
-
-<br />
-
-<a href="https://www.linkedin.com/in/descellia12"><img src="assets/icons/linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
-<a href="mailto:descelliiaa@gmail.com"><img src="assets/icons/email.svg" height="40" alt="Email descelliiaa@gmail.com" /></a>&nbsp;
-<a href="https://github.com/descellia"><img src="assets/icons/github.svg" height="40" alt="GitHub" /></a>&nbsp;
-<a href="https://instagram.com/descellia"><img src="assets/icons/instagram.svg" height="40" alt="Instagram" /></a>
-
+  <img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student, AI &amp; Machine Learning Enthusiast. Exploring intelligence through code, data, and research." />
+  <br /><br />
+  <a href="https://www.linkedin.com/in/descellia12"><img src="assets/icons/linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
+  <a href="mailto:descelliiaa@gmail.com"><img src="assets/icons/email.svg" height="40" alt="Email descelliiaa@gmail.com" /></a>&nbsp;
+  <a href="https://github.com/descellia"><img src="assets/icons/github.svg" height="40" alt="GitHub" /></a>&nbsp;
+  <a href="https://instagram.com/descellia"><img src="assets/icons/instagram.svg" height="40" alt="Instagram" /></a>
 </div>
 
 <br />

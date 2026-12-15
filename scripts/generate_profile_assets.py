@@ -389,44 +389,44 @@ def demo_years() -> dict[int, list]:
 
 
 def snake_svg(years: dict[int, list]) -> str:
-    pitch, cell, left, top, block_gap = 15, 11, 156, 78, 34
-    year_list = sorted(years)
-    n_cols = max(len(w) for w in years.values())
-    W = left + n_cols * pitch + 36
-    block_h = 7 * pitch
-    H = top + len(year_list) * block_h + (len(year_list) - 1) * block_gap + 40
-    cells, order = [], []           # order: (cx, cy, cell_index or None) in snake path order
-    totals = {}
-    for bi, y in enumerate(year_list):
-        weeks = years[y]
-        y0 = top + bi * (block_h + block_gap)
-        totals[y] = sum(d["contributionCount"] for w in weeks for d in w["contributionDays"])
-        # map each day to its grid position (row = weekday with Sunday first)
-        grid = {}
-        for ci, w in enumerate(weeks):
+    """One continuous grid for all years; the snake zigzags week by week from the oldest day to today."""
+    days = {}
+    for weeks in years.values():
+        for w in weeks:
             for d in w["contributionDays"]:
-                date = dt.date.fromisoformat(d["date"])
-                row = (date.weekday() + 1) % 7
-                grid[(ci, row)] = (d["contributionCount"], LEVELS.get(d["contributionLevel"], 0), d["date"])
-        cols = range(len(weeks)) if bi % 2 == 0 else range(len(weeks) - 1, -1, -1)
-        for k, ci in enumerate(cols):
-            rows = range(7) if k % 2 == 0 else range(6, -1, -1)
-            for r in rows:
-                x = left + ci * pitch
-                yy = y0 + r * pitch
-                info = grid.get((ci, r))
-                idx = None
-                if info is not None:
-                    idx = len(cells)
-                    cells.append((x, yy, *info))
-                order.append((x + cell / 2, yy + cell / 2, idx))
+                days[d["date"]] = (d["contributionCount"], LEVELS.get(d["contributionLevel"], 0))
+    year_list = sorted(years)
+    first = dt.date(year_list[0], 1, 1)
+    first -= dt.timedelta(days=(first.weekday() + 1) % 7)            # Sunday on or before Jan 1
+    last = min(dt.date.today(), dt.date(year_list[-1], 12, 31))
+    n_cols = (last - first).days // 7 + 1
+    pitch, cell, left, top = 12, 9, 40, 92
+    W = left * 2 + n_cols * pitch - (pitch - cell)
+    H = top + 7 * pitch + 56
+    cells, order, year_ticks = [], [], []
+    for ci in range(n_cols):
+        rows = range(7) if ci % 2 == 0 else range(6, -1, -1)
+        for r in rows:
+            date = first + dt.timedelta(days=ci * 7 + r)
+            x, y = left + ci * pitch, top + r * pitch
+            idx = None
+            if first <= date <= last and date.isoformat() in days and date.year >= year_list[0]:
+                count, level = days[date.isoformat()]
+                idx = len(cells)
+                cells.append((x, y, count, level))
+            order.append((x + cell / 2, y + cell / 2, idx))
+        week_start = first + dt.timedelta(days=ci * 7)
+        for k in range(7):
+            d = week_start + dt.timedelta(days=k)
+            if d.month == 1 and d.day == 1 and d.year in year_list:
+                year_ticks.append((left + ci * pitch, d.year))
     steps = len(order)
     step_t = 0.03
-    D = steps * step_t + 2.0           # +2s pause before the grid refills and the loop restarts
+    D = steps * step_t + 2.0
     path = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y, _ in order)
-    parts, css = [], []
     eaten = {idx: i for i, (_, _, idx) in enumerate(order) if idx is not None}
-    for idx, (x, y, count, level, date) in enumerate(cells):
+    parts, css = [], []
+    for idx, (x, y, count, level) in enumerate(cells):
         fill = SNAKE_LEVELS[level]
         cls = ""
         if level > 0:
@@ -434,36 +434,35 @@ def snake_svg(years: dict[int, list]) -> str:
             p = eaten[idx] * step_t / D * 100
             css.append(f".e{idx}{{animation:e{idx} {D:.2f}s linear infinite}}"
                        f"@keyframes e{idx}{{0%,{p:.2f}%{{fill:{fill}}}{p + .05:.2f}%,99.5%{{fill:{SNAKE_LEVELS[0]}}}100%{{fill:{fill}}}}}")
-        parts.append(f'<rect{cls} x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"/>')
-    labels = []
-    for bi, y in enumerate(year_list):
-        y0 = top + bi * (block_h + block_gap)
-        labels.append(f'<text x="34" y="{y0 + 48}" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="24" fill="{BLUSH}">{y}</text>'
-                      f'<text x="34" y="{y0 + 70}" font-family="{SANS_STACK}" font-weight="500" font-size="12" fill="#D8CACA">{totals[y]:,} contributions</text>')
+        parts.append(f'<rect{cls} x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2" fill="{fill}"/>')
+    ticks = "".join(
+        f'<line x1="{x - 1.5}" y1="{top - 10}" x2="{x - 1.5}" y2="{top + 7 * pitch + 4}" stroke="#403638" stroke-width="1.5"/>'
+        f'<text x="{x}" y="{top + 7 * pitch + 34}" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="26" fill="{BLUSH}">{y}</text>'
+        for x, y in year_ticks)
     segs = []
     for k in range(5):
-        size = 11 - k * 1.4
-        op = 1 - k * 0.14
-        segs.append(f'<rect class="seg s{k}" x="{-size / 2:.1f}" y="{-size / 2:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size / 3:.1f}" fill="{SNAKE_COLOR}" opacity="{op:.2f}"/>')
+        size = 10 - k * 1.3
+        segs.append(f'<rect class="seg s{k}" x="{-size / 2:.1f}" y="{-size / 2:.1f}" width="{size:.1f}" height="{size:.1f}" '
+                    f'rx="{size / 3:.1f}" fill="{SNAKE_COLOR}" opacity="{1 - k * 0.14:.2f}"/>')
         css.append(f".s{k}{{animation-delay:{-k * step_t * 1.2:.2f}s}}")
-    total = sum(totals.values())
-    title = "Contribution activity"
+    total = sum(c for _, _, c, _ in cells)
     span = f"{year_list[0]} to {year_list[-1]}"
-    css_txt = (f".seg{{offset-path:path('{path}');offset-rotate:0deg;animation:move {D:.2f}s linear infinite}}"
-               f"@keyframes move{{0%{{offset-distance:0%}}{(steps * step_t) / D * 100:.2f}%,100%{{offset-distance:100%}}}}"
-               + "".join(css))
+    title = "Contribution activity"
     body = f"""
-<rect width="{W}" height="{H}" rx="24" fill="#0D1117" stroke="#403638"/>
-<text x="34" y="44" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="24" fill="{BLUSH}">{title}</text>
-<text x="{W - 36}" y="44" text-anchor="end" font-family="{SANS_STACK}" font-weight="500" font-size="13" fill="#D8CACA">{total:,} contributions · {span}</text>
-{''.join(labels)}
+<rect width="{W}" height="{H}" rx="28" fill="#0D1117" stroke="#403638"/>
+<text x="{left}" y="56" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="36" fill="{BLUSH}">{title}</text>
+<text x="{W - left}" y="56" text-anchor="end" font-family="{SANS_STACK}" font-weight="500" font-size="24" fill="#D8CACA">{total:,} contributions · {span}</text>
+{ticks}
 {''.join(parts)}
 <g>{''.join(segs)}</g>
 """
+    css_txt = (f".seg{{offset-path:path('{path}');offset-rotate:0deg;animation:move {D:.2f}s linear infinite}}"
+               f"@keyframes move{{0%{{offset-distance:0%}}{(steps * step_t) / D * 100:.2f}%,100%{{offset-distance:100%}}}}"
+               + "".join(css))
     style = fonts_css({"serif-italic": title + "".join(str(y) for y in year_list),
                        "sans": "0123456789, contributions·to "}) + css_txt
-    desc = (f"Animated snake travelling through the contribution calendars of {span}: "
-            + ", ".join(f"{y}: {totals[y]} contributions" for y in year_list) + ".")
+    desc = (f"Animated snake travelling through one continuous contribution calendar from {span}, "
+            f"{total} contributions in total.")
     return svg_doc(W, H, f"Contribution activity, {span}", desc, body, style)
 
 

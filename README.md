@@ -149,7 +149,7 @@ print(me.mindset())
 
 ### Contribution Activity
 
-<img src="https://raw.githubusercontent.com/descellia/descellia/output/contribution-snake.svg" width="100%" alt="Animated snake travelling through the contribution calendars of the last three years, eating each day with contributions." />
+<img src="https://raw.githubusercontent.com/descellia/descellia/output/contribution-snake.svg" width="100%" alt="Animated snake travelling through one continuous contribution calendar covering the last three years." />
 
 <details>
 <summary><b>❀ Contribution garden</b></summary>

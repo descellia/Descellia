@@ -1,7 +1,7 @@
 # Generates the data-driven images used by README.md and publishes them to the
 # `output` branch (source files on `main` are never overwritten):
-#   - github-contribution-grid-snake(.svg / -dark.svg)  Platane/snk
-#   - analytics-light/dark.svg, garden-light/dark.svg    scripts/generate_profile_assets.py
+#   - analytics, contribution garden, and the three-year contribution snake
+#     (scripts/generate_profile_assets.py)
 #
 # Only GITHUB_TOKEN is used. Pushes made with GITHUB_TOKEN do not trigger other
 # workflows, so this cannot loop.
@@ -34,16 +34,6 @@ jobs:
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Generate contribution snake
-        id: snake
-        continue-on-error: true
-        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#856565&color_dots=#FFF9F7,#FFF4DE,#FFDDDD,#E8C4C4,#C99A9A
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#FFF4DE&color_dots=#161B22,#403638,#856565,#C99A9A,#FFDDDD
-
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -63,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(dist/*.svg generated/*.svg)  # dist/ is written by the snk container (root-owned)
+          files=(generated/*.svg)
           if [ ${#files[@]} -eq 0 ]; then
             echo "::warning::Nothing was generated; keeping the published assets."
             exit 0

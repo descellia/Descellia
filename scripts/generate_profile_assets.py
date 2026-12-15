@@ -3,6 +3,7 @@
 Outputs (written to --out, default dist/):
     analytics-light.svg / analytics-dark.svg   overview, streak, and language mix
     garden-light.svg / garden-dark.svg         "Contribution Garden": one plant per week
+    contribution-snake.svg                     snake through the last three calendar years
 
 Usage in GitHub Actions:
     GITHUB_TOKEN=... python scripts/generate_profile_assets.py --user descellia --out dist
@@ -59,6 +60,19 @@ query($login: String!) {
 }
 """
 
+YEARS_QUERY = """
+query($login: String!, $f0: DateTime!, $t0: DateTime!, $f1: DateTime!, $t1: DateTime!, $f2: DateTime!, $t2: DateTime!) {
+  user(login: $login) {
+    y0: contributionsCollection(from: $f0, to: $t0) { ...cal }
+    y1: contributionsCollection(from: $f1, to: $t1) { ...cal }
+    y2: contributionsCollection(from: $f2, to: $t2) { ...cal }
+  }
+}
+fragment cal on ContributionsCollection {
+  contributionCalendar { totalContributions weeks { contributionDays { date contributionCount contributionLevel } } }
+}
+"""
+
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
 STYLE = {
@@ -76,8 +90,8 @@ STYLE = {
 # ---------------------------------------------------------------------------
 # Data
 # ---------------------------------------------------------------------------
-def fetch(login: str, token: str, attempts: int = 3) -> dict:
-    body = json.dumps({"query": QUERY, "variables": {"login": login}}).encode()
+def fetch(login: str, token: str, attempts: int = 3, query: str = QUERY, variables: dict | None = None) -> dict:
+    body = json.dumps({"query": query, "variables": {"login": login, **(variables or {})}}).encode()
     last = None
     for i in range(attempts):
         req = urllib.request.Request(API, data=body, headers={
@@ -330,6 +344,129 @@ def garden(s: dict, theme: str) -> str:
     return svg_doc(W, H, title, desc, body, style)
 
 
+# ---------------------------------------------------------------------------
+# Three-year contribution snake
+# ---------------------------------------------------------------------------
+SNAKE_YEARS = 3
+SNAKE_LEVELS = ["#161B22", "#403638", "#856565", "#C99A9A", BLUSH]  # dark palette, level 0..4
+SNAKE_COLOR = IVORY
+
+
+def year_windows(today: dt.date | None = None) -> list[int]:
+    today = today or dt.date.today()
+    return [today.year - k for k in range(SNAKE_YEARS - 1, -1, -1)]
+
+
+def fetch_years(login: str, token: str) -> dict[int, list]:
+    years = year_windows()
+    variables = {}
+    for i, y in enumerate(years):
+        variables[f"f{i}"] = f"{y}-01-01T00:00:00Z"
+        variables[f"t{i}"] = f"{y}-12-31T23:59:59Z"
+    user = fetch(login, token, query=YEARS_QUERY, variables=variables)
+    return {y: user[f"y{i}"]["contributionCalendar"]["weeks"] for i, y in enumerate(years)}
+
+
+def demo_years() -> dict[int, list]:
+    rnd = random.Random(5)
+    out = {}
+    for y in year_windows():
+        start = dt.date(y, 1, 1)
+        start -= dt.timedelta(days=(start.weekday() + 1) % 7)  # weeks start on Sunday
+        weeks = []
+        d = start
+        while d <= dt.date(y, 12, 31):
+            days = []
+            for _ in range(7):
+                if dt.date(y, 1, 1) <= d <= min(dt.date(y, 12, 31), dt.date.today()):
+                    n = rnd.choice([0] * 9 + [1, 2, 3, 6])
+                    lvl = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"][min(4, (n + 1) // 2)]
+                    days.append({"date": d.isoformat(), "contributionCount": n, "contributionLevel": lvl})
+                d += dt.timedelta(days=1)
+            weeks.append({"contributionDays": days})
+        out[y] = weeks
+    return out
+
+
+def snake_svg(years: dict[int, list]) -> str:
+    pitch, cell, left, top, block_gap = 15, 11, 156, 78, 34
+    year_list = sorted(years)
+    n_cols = max(len(w) for w in years.values())
+    W = left + n_cols * pitch + 36
+    block_h = 7 * pitch
+    H = top + len(year_list) * block_h + (len(year_list) - 1) * block_gap + 40
+    cells, order = [], []           # order: (cx, cy, cell_index or None) in snake path order
+    totals = {}
+    for bi, y in enumerate(year_list):
+        weeks = years[y]
+        y0 = top + bi * (block_h + block_gap)
+        totals[y] = sum(d["contributionCount"] for w in weeks for d in w["contributionDays"])
+        # map each day to its grid position (row = weekday with Sunday first)
+        grid = {}
+        for ci, w in enumerate(weeks):
+            for d in w["contributionDays"]:
+                date = dt.date.fromisoformat(d["date"])
+                row = (date.weekday() + 1) % 7
+                grid[(ci, row)] = (d["contributionCount"], LEVELS.get(d["contributionLevel"], 0), d["date"])
+        cols = range(len(weeks)) if bi % 2 == 0 else range(len(weeks) - 1, -1, -1)
+        for k, ci in enumerate(cols):
+            rows = range(7) if k % 2 == 0 else range(6, -1, -1)
+            for r in rows:
+                x = left + ci * pitch
+                yy = y0 + r * pitch
+                info = grid.get((ci, r))
+                idx = None
+                if info is not None:
+                    idx = len(cells)
+                    cells.append((x, yy, *info))
+                order.append((x + cell / 2, yy + cell / 2, idx))
+    steps = len(order)
+    step_t = 0.03
+    D = steps * step_t + 2.0           # +2s pause before the grid refills and the loop restarts
+    path = "M" + " L".join(f"{x:.0f},{y:.0f}" for x, y, _ in order)
+    parts, css = [], []
+    eaten = {idx: i for i, (_, _, idx) in enumerate(order) if idx is not None}
+    for idx, (x, y, count, level, date) in enumerate(cells):
+        fill = SNAKE_LEVELS[level]
+        cls = ""
+        if level > 0:
+            cls = f' class="e{idx}"'
+            p = eaten[idx] * step_t / D * 100
+            css.append(f".e{idx}{{animation:e{idx} {D:.2f}s linear infinite}}"
+                       f"@keyframes e{idx}{{0%,{p:.2f}%{{fill:{fill}}}{p + .05:.2f}%,99.5%{{fill:{SNAKE_LEVELS[0]}}}100%{{fill:{fill}}}}}")
+        parts.append(f'<rect{cls} x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.5" fill="{fill}"/>')
+    labels = []
+    for bi, y in enumerate(year_list):
+        y0 = top + bi * (block_h + block_gap)
+        labels.append(f'<text x="34" y="{y0 + 48}" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="24" fill="{BLUSH}">{y}</text>'
+                      f'<text x="34" y="{y0 + 70}" font-family="{SANS_STACK}" font-weight="500" font-size="12" fill="#D8CACA">{totals[y]:,} contributions</text>')
+    segs = []
+    for k in range(5):
+        size = 11 - k * 1.4
+        op = 1 - k * 0.14
+        segs.append(f'<rect class="seg s{k}" x="{-size / 2:.1f}" y="{-size / 2:.1f}" width="{size:.1f}" height="{size:.1f}" rx="{size / 3:.1f}" fill="{SNAKE_COLOR}" opacity="{op:.2f}"/>')
+        css.append(f".s{k}{{animation-delay:{-k * step_t * 1.2:.2f}s}}")
+    total = sum(totals.values())
+    title = "Contribution activity"
+    span = f"{year_list[0]} to {year_list[-1]}"
+    css_txt = (f".seg{{offset-path:path('{path}');offset-rotate:0deg;animation:move {D:.2f}s linear infinite}}"
+               f"@keyframes move{{0%{{offset-distance:0%}}{(steps * step_t) / D * 100:.2f}%,100%{{offset-distance:100%}}}}"
+               + "".join(css))
+    body = f"""
+<rect width="{W}" height="{H}" rx="24" fill="#0D1117" stroke="#403638"/>
+<text x="34" y="44" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="24" fill="{BLUSH}">{title}</text>
+<text x="{W - 36}" y="44" text-anchor="end" font-family="{SANS_STACK}" font-weight="500" font-size="13" fill="#D8CACA">{total:,} contributions · {span}</text>
+{''.join(labels)}
+{''.join(parts)}
+<g>{''.join(segs)}</g>
+"""
+    style = fonts_css({"serif-italic": title + "".join(str(y) for y in year_list),
+                       "sans": "0123456789, contributions·to "}) + css_txt
+    desc = (f"Animated snake travelling through the contribution calendars of {span}: "
+            + ", ".join(f"{y}: {totals[y]} contributions" for y in year_list) + ".")
+    return svg_doc(W, H, f"Contribution activity, {span}", desc, body, style)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", default=os.environ.get("GITHUB_REPOSITORY_OWNER", ""))
@@ -338,6 +475,7 @@ def main() -> int:
     a = ap.parse_args()
     if a.demo:
         user = demo_data()
+        years = demo_years()
     else:
         token = os.environ.get("GITHUB_TOKEN")
         if not token or not a.user:
@@ -345,6 +483,7 @@ def main() -> int:
             return 0
         try:
             user = fetch(a.user, token)
+            years = fetch_years(a.user, token)
         except RuntimeError as exc:
             print(f"::warning::{exc}. Keeping previously published assets.")
             return 0
@@ -354,6 +493,7 @@ def main() -> int:
     for th in ("light", "dark"):
         (out / f"analytics-{th}.svg").write_text(analytics(s, th), encoding="utf-8")
         (out / f"garden-{th}.svg").write_text(garden(s, th), encoding="utf-8")
+    (out / "contribution-snake.svg").write_text(snake_svg(years), encoding="utf-8")
     print(f"Generated analytics and garden for {s['first_day']}..{s['last_day']} "
           f"({s['total']} contributions, {len(s['langs'])} languages).")
     return 0

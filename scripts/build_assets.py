@@ -423,9 +423,8 @@ def footer(theme: str) -> str:
 
 def build_core():
     for th in BUILD_THEMES:
-        write(ASSETS / f"header-{th}.svg", header(th))
-        write(ASSETS / f"typing-{th}.svg", typing(th))
         write(ASSETS / f"footer-{th}.svg", footer(th))
+    write(ASSETS / "header-dark.svg", header_v2())
     write(ASSETS / "monogram.svg", monogram())
     write(ASSETS / "divider.svg", divider())
 
@@ -906,11 +905,11 @@ LINKEDIN_GLYPH = '<rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" 
 EMAIL_GLYPH = '<rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>' \
               '<path d="M3.5,6.5 L12,13 L20.5,6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>'
 
-BADGES = [
-    ("linkedin", "LinkedIn", BLUSH, ESPRESSO, LINKEDIN_GLYPH),
-    ("email", "Email", IVORY, ESPRESSO, EMAIL_GLYPH),
-    ("github", "GitHub", MUTED_ROSE, CHARCOAL, None),
-    ("instagram", "Instagram", CHAMPAGNE, ESPRESSO, None),
+BADGES = [  # (key, label, background, foreground, glyph); dark backgrounds get a blush outline
+    ("linkedin", "LinkedIn", "#F7C9D1", "#2A2024", LINKEDIN_GLYPH),
+    ("email", "Email", IVORY, "#2A2024", EMAIL_GLYPH),
+    ("github", "GitHub", "#0E1016", "#F3C4CC", None),
+    ("instagram", "Instagram", "#0E1016", "#F3C4CC", None),
 ]
 
 
@@ -918,7 +917,7 @@ def badge(key, label, bg, fg, glyph):
     W, H = 176, 46
     g = f'<g color="{fg}">{glyph}</g>' if glyph else f'<path d="{icon_path(key)}" fill="{fg}"/>'
     body = f"""
-<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="23" fill="{bg}" stroke="{DUSTY_ROSE}" stroke-width="1.1"/>
+<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="23" fill="{bg}" stroke="{'#F3C4CC' if bg == '#0E1016' else bg}" stroke-width="1.3"/>
 <g transform="translate(20 12) scale(.92)">{g}</g>
 <text x="54" y="29.5" font-family="{SANS_STACK}" font-weight="700" font-size="15.5" fill="{fg}" letter-spacing=".2">{label}</text>
 """
@@ -934,6 +933,146 @@ def build_more():
         write(ASSETS / "projects" / f"dreamore-{th}.svg", cover_dreamore(th))
     for key, label, bg, fg, glyph in BADGES:
         write(ASSETS / "icons" / f"{key}.svg", badge(key, label, bg, fg, glyph))
+
+
+
+# ---------------------------------------------------------------------------
+# Hero banner v2: orbit emblem, constellations, in-banner typing line
+# ---------------------------------------------------------------------------
+INK = "#FBF1E6"        # warm ivory text on dark
+PINK = "#F3C4CC"       # readable blush for the subtitle and prompt on dark
+HERO_LINES = [
+    "Building reliable AI systems",
+    "Evaluating large language models",
+    "Researching graph neural networks",
+    "Learning how machines learn",
+]
+
+
+def typing_block(lines, cx, y, size, color, cursor_color, prefix="> ", pid="ty"):
+    """Rotating typed lines with a static prompt, centered on cx. Returns (defs, body, css)."""
+    cw = size * 0.6
+    type_s, hold_s, erase_s, gap_s = 1.6, 2.4, 0.7, 0.3
+    slot = type_s + hold_s + erase_s + gap_s
+    total = slot * len(lines)
+    defs, parts, css = [], [], []
+    for i, line in enumerate(lines):
+        n = len(line)
+        full = (len(prefix) + n) * cw
+        x0 = cx - full / 2
+        xl = x0 + len(prefix) * cw
+        tw = n * cw
+        p0, p1 = i * slot / total * 100, (i * slot + type_s) / total * 100
+        p2, p3 = (i * slot + type_s + hold_s) / total * 100, (i * slot + type_s + hold_s + erase_s) / total * 100
+        defs.append(f'<clipPath id="{pid}c{i}"><rect class="{pid}r{i}" x="{xl:.1f}" y="{y - size}" width="{tw:.1f}" height="{size * 1.6:.0f}"/></clipPath>')
+        hidden = "" if i == 0 else ' opacity="0"'
+        parts.append(
+            f'<g class="{pid}g{i}"{hidden}>'
+            f'<text x="{x0:.1f}" y="{y}" font-family="{MONO_STACK}" font-size="{size}" fill="{color}" opacity=".75" xml:space="preserve">{prefix}</text>'
+            f'<text clip-path="url(#{pid}c{i})" x="{xl:.1f}" y="{y}" font-family="{MONO_STACK}" font-size="{size}" fill="{color}" xml:space="preserve">{line}</text>'
+            f'<rect class="{pid}k{i}" x="{xl + tw + 4:.1f}" y="{y - size * .85:.1f}" width="1.6" height="{size * 1.15:.1f}" fill="{cursor_color}"/></g>')
+        css.append(f"""
+.{pid}r{i} {{ transform-box: fill-box; transform-origin: left center; animation: {pid}r{i} {total:.2f}s infinite; }}
+@keyframes {pid}r{i} {{ 0%, {p0:.3f}% {{ transform: scaleX(0); animation-timing-function: steps({n}, end); }} {p1:.3f}%, {p2:.3f}% {{ transform: scaleX(1); animation-timing-function: steps({n}, end); }} {p3:.3f}%, 100% {{ transform: scaleX(0); }} }}
+.{pid}g{i} {{ animation: {pid}g{i} {total:.2f}s infinite; }}
+@keyframes {pid}g{i} {{ 0%, {max(p0 - .01, 0):.3f}% {{ opacity: 0; }} {p0:.3f}%, {p3:.3f}% {{ opacity: 1; }} {p3 + .01:.3f}%, 100% {{ opacity: 0; }} }}
+.{pid}k{i} {{ animation: {pid}k{i} {total:.2f}s infinite, {pid}blink 1s step-end infinite; }}
+@keyframes {pid}k{i} {{ 0%, {p0:.3f}% {{ transform: translateX(-{tw:.1f}px); animation-timing-function: steps({n}, end); }} {p1:.3f}%, {p2:.3f}% {{ transform: translateX(0); animation-timing-function: steps({n}, end); }} {p3:.3f}%, 100% {{ transform: translateX(-{tw:.1f}px); }} }}""")
+    css.append(f"@keyframes {pid}blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0; }} }}")
+    return "".join(defs), "".join(parts), "\n".join(css)
+
+
+def hero_constellation(nodes, edges, prefix, base_delay):
+    out, css = [], []
+    for a, b in edges:
+        (x1, y1), (x2, y2) = nodes[a], nodes[b]
+        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{MUTED_ROSE}" stroke-width=".9" opacity=".45"/>')
+    for k, (x, y) in enumerate(nodes):
+        cls = f"{prefix}{k}"
+        out.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{IVORY}" opacity=".08"/>'
+                   f'<circle class="{cls}" cx="{x}" cy="{y}" r="3.6" fill="{INK}"/>')
+        css.append(f".{cls} {{ transform-box: fill-box; transform-origin: center; animation: hglow 7s ease-in-out {-(base_delay + k * 1.1):.1f}s infinite; }}")
+    return "".join(out), "\n".join(css)
+
+
+def header_v2() -> str:
+    W, H = 1000, 500
+    cx = W / 2
+    # orbit emblem
+    ox, oy, rx, ry, rot = cx, 112, 60, 27, -18
+    orbit_path = (f"M{ox - rx},{oy} A{rx},{ry} 0 1 1 {ox + rx},{oy} A{rx},{ry} 0 1 1 {ox - rx},{oy} Z")
+    left_nodes = [(96, 98), (150, 70), (210, 84), (184, 124), (132, 146), (86, 184)]
+    left_edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (1, 3), (4, 5)]
+    right_nodes = [(930, 98), (890, 124), (842, 150), (818, 196), (872, 186), (922, 158)]
+    right_edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (1, 5)]
+    lnet, lcss = hero_constellation(left_nodes, left_edges, "hl", 0)
+    rnet, rcss = hero_constellation(right_nodes, right_edges, "hr", 3)
+    par, pcss = particles(12, (60, 40, 940, 460), "dark", "h2", 9)
+    tdefs, tbody, tcss = typing_block(HERO_LINES, cx, 446, 19, PINK, IVORY)
+    sub_l, sub_r = "Computer Science Student", "AI & Machine Learning Enthusiast"
+    sparks = (sparkle(282, 150, 7, INK, "tw tw2") + sparkle(748, 176, 6.5, INK, "tw tw3")
+              + sparkle(330, 60, 3, INK, "tw tw1") + sparkle(690, 74, 3.5, INK, "tw tw4")
+              + sparkle(70, 300, 3, INK, "tw tw3") + sparkle(940, 330, 3, INK, "tw tw2"))
+    body = f"""
+<defs>
+  <linearGradient id="h2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11141B"/><stop offset=".55" stop-color="#0E1016"/><stop offset="1" stop-color="#17121A"/></linearGradient>
+  <radialGradient id="h2glowA"><stop offset="0" stop-color="{DUSTY_ROSE}" stop-opacity=".28"/><stop offset="1" stop-color="{DUSTY_ROSE}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="h2glowB"><stop offset="0" stop-color="{BLUSH}" stop-opacity=".12"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="h2star"><stop offset="0" stop-color="{IVORY}" stop-opacity=".55"/><stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="h2fadeL" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="484" y2="0"><stop offset="0" stop-color="{PINK}" stop-opacity="0"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
+  <linearGradient id="h2fadeR" gradientUnits="userSpaceOnUse" x1="516" y1="0" x2="670" y2="0"><stop offset="0" stop-color="{PINK}"/><stop offset="1" stop-color="{PINK}" stop-opacity="0"/></linearGradient>
+  <clipPath id="h2clip"><rect width="{W}" height="{H}" rx="26"/></clipPath>
+  {tdefs}
+</defs>
+<g clip-path="url(#h2clip)">
+  <rect width="{W}" height="{H}" fill="url(#h2bg)"/>
+  <circle class="amb1" cx="960" cy="40" r="300" fill="url(#h2glowA)"/>
+  <circle class="amb2" cx="30" cy="480" r="280" fill="url(#h2glowA)"/>
+  <circle cx="500" cy="250" r="380" fill="url(#h2glowB)"/>
+  <path d="M0,290 C60,270 120,230 150,170" fill="none" stroke="{MUTED_ROSE}" stroke-width=".9" opacity=".35"/>
+  <path d="M0,300 C70,284 128,246 160,186" fill="none" stroke="{MUTED_ROSE}" stroke-width=".6" opacity=".2"/>
+  <path d="M1000,276 C944,256 900,226 880,196" fill="none" stroke="{MUTED_ROSE}" stroke-width=".9" opacity=".35"/>
+  {lnet}{rnet}{par}{sparks}
+</g>
+<rect x="18" y="18" width="{W - 36}" height="{H - 36}" rx="20" fill="none" stroke="{PINK}" stroke-width="1.1" opacity=".55"/>
+<!-- orbit emblem -->
+<g transform="rotate({rot} {ox} {oy})">
+  <path d="{orbit_path}" fill="none" stroke="{PINK}" stroke-width="1.3" opacity=".85"/>
+  <circle class="orbiter" r="4.6" fill="{PINK}"/>
+  <circle class="orbiter trail" r="8" fill="{PINK}" opacity=".18"/>
+</g>
+<circle class="breathe" cx="{ox}" cy="{oy}" r="30" fill="url(#h2star)"/>
+<g class="breathe">{sparkle(ox, oy, 23, INK)}</g>
+{sparkle(ox + 64, oy - 30, 7, INK, 'tw tw1')}
+<!-- text -->
+<text x="{cx}" y="248" text-anchor="middle" font-family="{SERIF_STACK}" font-weight="600" font-size="86" fill="{INK}" letter-spacing=".5">{NAME}</text>
+<text x="{cx - 26}" y="312" text-anchor="end" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_l}</text>
+{sparkle(cx, 304, 7, INK, 'tw tw2')}
+<text x="{cx + 26}" y="312" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_r.replace('&', '&amp;')}</text>
+<text x="{cx}" y="364" text-anchor="middle" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="31" fill="{INK}">{TAGLINE}</text>
+<line x1="330" y1="400" x2="484" y2="400" stroke="url(#h2fadeL)" stroke-width="1.2"/>
+<line x1="516" y1="400" x2="670" y2="400" stroke="url(#h2fadeR)" stroke-width="1.2"/>
+{sparkle(cx, 400, 7, INK, 'tw tw3')}
+{tbody}
+"""
+    css = fonts_css({
+        "serif-semibold": NAME,
+        "serif-italic": TAGLINE,
+        "sans": sub_l + sub_r,
+        "mono": "> " + "".join(HERO_LINES),
+    }) + TWINKLE_CSS + lcss + rcss + pcss + tcss + f"""
+.orbiter {{ offset-path: path('{orbit_path}'); offset-rotate: 0deg; animation: orbit 9s linear infinite; }}
+.trail {{ animation-delay: -.12s; }}
+@keyframes orbit {{ from {{ offset-distance: 0%; }} to {{ offset-distance: 100%; }} }}
+.breathe {{ transform-box: fill-box; transform-origin: center; animation: breathe 6s ease-in-out infinite; }}
+@keyframes breathe {{ 0%, 100% {{ transform: scale(1); opacity: 1; }} 50% {{ transform: scale(1.08); opacity: .85; }} }}
+@keyframes hglow {{ 0%, 70%, 100% {{ transform: scale(1); }} 82% {{ transform: scale(1.5); }} }}
+.amb1, .amb2 {{ animation: amb 18s ease-in-out infinite alternate; }} .amb2 {{ animation-duration: 23s; }}
+@keyframes amb {{ from {{ opacity: .7; transform: translate(0, 0); }} to {{ opacity: 1; transform: translate(-20px, 14px); }} }}
+"""
+    return svg_doc(W, H, f"{NAME}, {sub_l}, {sub_r}",
+                   f"Banner with an orbit emblem, the name {NAME}, the subtitle {sub_l} and {sub_r}, the tagline "
+                   f"{TAGLINE} and rotating lines: " + ". ".join(HERO_LINES) + ".", body, css)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,8 @@
 <div align="center">
 
-<img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student · AI &amp; Machine Learning Enthusiast. Exploring intelligence through code, data, and research." />
+<img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student, AI &amp; Machine Learning Enthusiast. Exploring intelligence through code, data, and research." />
 
 <br />
-
-<img src="assets/typing-dark.svg" width="460" alt="Learning how machines learn. Researching graph neural networks. Evaluating large language models. Building reliable AI systems." />
-
-<br /><br />
 
 <a href="https://www.linkedin.com/in/descellia12"><img src="assets/icons/linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
 <a href="mailto:descelliiaa@gmail.com"><img src="assets/icons/email.svg" height="40" alt="Email descelliiaa@gmail.com" /></a>&nbsp;

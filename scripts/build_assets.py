@@ -929,7 +929,6 @@ def build_more():
     for th in BUILD_THEMES:
         write(ASSETS / f"neural-network-{th}.svg", neural_network(th))
         write(ASSETS / f"toolkit-{th}.svg", toolkit(th))
-        write(ASSETS / "projects" / f"gatv2-{th}.svg", cover_gatv2(th))
         write(ASSETS / "projects" / f"llm-judge-{th}.svg", cover_judge(th))
         write(ASSETS / "projects" / f"rag-{th}.svg", cover_rag(th))
         write(ASSETS / "projects" / f"dreamore-{th}.svg", cover_dreamore(th))

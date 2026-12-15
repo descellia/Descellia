@@ -84,13 +84,6 @@ print(me.mindset())
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="assets/projects/gatv2-dark.svg" width="100%" alt="Abstract graph with attention edges" />
-      <h3>IGD Risk Classification with GATv2</h3>
-      <sub>Undergraduate thesis · in progress · not public yet</sub>
-      <p>Classifies questionnaire-defined Internet Gaming Disorder risk on a population graph built from respondents' demographic and gaming-activity similarity, using gaming disorder and self-reported neuropsychological indicators as node features. GATv2 is compared with GCN and tabular baselines under the same evaluation protocol.</p>
-      <p><code>Python</code> <code>PyTorch Geometric</code> <code>scikit-learn</code></p>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://github.com/descellia/llm-as-a-judge-dialogue-qc">
         <img src="assets/projects/llm-judge-dark.svg" width="100%" alt="Chat bubbles next to a rubric card" />
       </a>
@@ -99,8 +92,6 @@ print(me.mindset())
       <p>Manual QC of annotated multi-turn dialogues is slow and hard to keep consistent. This pipeline codifies the QC guideline into a 0 to 100 rubric, flags issues turn by turn with severity and confidence, and writes an Excel report for human review. Its labels matched reviewers on 50 of 57 dialogues in an early validation.</p>
       <p><code>Python</code> <code>OpenAI API</code> <code>pandas</code></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/vendor-data-enrichment-rag">
         <img src="assets/projects/rag-dark.svg" width="100%" alt="Documents flowing into retrieval and a ranked list" />
@@ -110,6 +101,8 @@ print(me.mindset())
       <p>Before an ERP migration, vendor records needed business descriptions and standard industry codes. The pipeline searches the web, writes a clean description with an LLM, retrieves candidate KBLI codes with TF-IDF, SBERT, BM25, and a knowledge graph, then lets the LLM re-rank them with a confidence label.</p>
       <p><code>Python</code> <code>SBERT</code> <code>FAISS</code> <code>Claude API</code></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/dreamore-mobile-app-design">
         <img src="assets/projects/dreamore-dark.svg" width="100%" alt="Phone with a crescent moon and stars" />
@@ -119,10 +112,15 @@ print(me.mindset())
       <p>A mobile app concept for recording dreams and understanding sleep. The work moves from personas, storyboards, and scenarios to a design system and high-fidelity screens for dream playback, sleep scores, and brainwave-based analysis.</p>
       <p><code>Figma</code> <code>UI/UX</code> <code>Design system</code></p>
     </td>
+    <td width="50%" valign="top">
+      <h3>More projects</h3>
+      <p><a href="https://github.com/descellia/Koffnes-Cafe"><b>Koffnes Cafe</b></a><br />Laravel ordering and cashier system with cart, checkout, inventory, and daily reports.</p>
+      <p><a href="https://github.com/descellia/Tixplore"><b>Todora</b></a><br />Team-built PHP task manager with accounts, categories, and a live deadline countdown.</p>
+      <p><a href="https://github.com/descellia/Seat-Management"><b>Seat Management</b></a><br />Front-end prototype for venue seat setup and an availability dashboard.</p>
+      <p><code>Laravel</code> <code>PHP</code> <code>JavaScript</code></p>
+    </td>
   </tr>
 </table>
-
-<p align="center">More projects: <a href="https://github.com/descellia/Koffnes-Cafe">Koffnes Cafe</a> (Laravel ordering and cashier system) · <a href="https://github.com/descellia/Tixplore">Todora</a> (team-built PHP task manager) · <a href="https://github.com/descellia/Seat-Management">Seat Management</a> (front-end seating prototype)</p>
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 

@@ -4,7 +4,7 @@
 
 <br />
 
-<img src="assets/typing-dark.svg" width="620" alt="Learning how machines learn. Researching graph neural networks. Evaluating large language models. Building reliable AI systems." />
+<img src="assets/typing-dark.svg" width="460" alt="Learning how machines learn. Researching graph neural networks. Evaluating large language models. Building reliable AI systems." />
 
 <br /><br />
 

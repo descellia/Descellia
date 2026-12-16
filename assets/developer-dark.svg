@@ -59,7 +59,6 @@
   <clipPath id="dc"><rect width="560" height="460" rx="28"/></clipPath>
 </defs>
 <g clip-path="url(#dc)">
-  <rect width="560" height="460" fill="url(#dbg)"/>
   <circle class="amb" cx="470" cy="70" r="190" fill="url(#dorb)"/>
   <circle class="amb2" cx="120" cy="150" r="150" fill="url(#wglow)"/>
   <!-- window -->

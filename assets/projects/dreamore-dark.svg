@@ -17,7 +17,6 @@
   <clipPath id="cdc"><rect width="480" height="240" rx="24"/></clipPath>
 </defs>
 <g clip-path="url(#cdc)">
-  <rect width="480" height="240" fill="url(#cdg)"/>
   <circle cx="413" cy="29" r="202" fill="url(#cdo)"/>
   
 <rect x="190" y="38" width="104" height="186" rx="20" fill="#221C26" stroke="#C99A9A" stroke-width="1.4"/>

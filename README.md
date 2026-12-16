@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="assets/header-dark.svg" width="100%" alt="Descellia Ng. Computer Science Student, Data &amp; AI Enthusiast, passionate about intelligent systems. Exploring intelligence through code, data, and research." />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg" /><img src="assets/header-light.svg" width="100%" alt="Descellia Ng. Computer Science Student, Data &amp; AI Enthusiast, passionate about intelligent systems. Exploring intelligence through code, data, and research." /></picture>
   <br /><br />
-  <a href="https://www.linkedin.com/in/descellia12"><img src="assets/icons/linkedin.svg" height="40" alt="LinkedIn" /></a>&nbsp;
-  <a href="mailto:descelliiaa@gmail.com"><img src="assets/icons/email.svg" height="40" alt="Email descelliiaa@gmail.com" /></a>&nbsp;
-  <a href="https://github.com/descellia"><img src="assets/icons/github.svg" height="40" alt="GitHub" /></a>&nbsp;
-  <a href="https://instagram.com/descellia"><img src="assets/icons/instagram.svg" height="40" alt="Instagram" /></a>
+  <a href="https://www.linkedin.com/in/descellia12"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/linkedin-light.svg" /><img src="assets/icons/linkedin-light.svg" height="40" alt="LinkedIn" /></picture></a>&nbsp;
+  <a href="mailto:descelliiaa@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/email-light.svg" /><img src="assets/icons/email-light.svg" height="40" alt="Email descelliiaa@gmail.com" /></picture></a>&nbsp;
+  <a href="https://github.com/descellia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/github-light.svg" /><img src="assets/icons/github-light.svg" height="40" alt="GitHub" /></picture></a>&nbsp;
+  <a href="https://instagram.com/descellia"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/icons/instagram-light.svg" /><img src="assets/icons/instagram-light.svg" height="40" alt="Instagram" /></picture></a>
 </div>
 
 <br />
@@ -19,7 +19,7 @@
       <p align="justify">Always curious, always learning, and open to opportunities to collaborate, create, and grow.</p>
     </td>
     <td width="42%" valign="middle" align="center">
-      <img src="assets/developer-dark.svg" width="100%" alt="Illustration of Descellia typing on a laptop at a minimalist desk with coffee, a notebook, and flowers." />
+      <picture><source media="(prefers-color-scheme: dark)" srcset="assets/developer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/developer-light.svg" /><img src="assets/developer-light.svg" width="100%" alt="Illustration of Descellia typing on a laptop at a minimalist desk with coffee, a notebook, and flowers." /></picture>
     </td>
   </tr>
 </table>
@@ -55,7 +55,7 @@ print(me.mindset())
 
 ## Technical Toolkit
 
-<img src="assets/toolkit-dark.svg" width="100%" alt="Languages: Python, R, Java, Kotlin, PHP, JavaScript, SQL. AI and machine learning: PyTorch Geometric, scikit-learn, Hugging Face, FAISS, NLTK. Data and visualization: pandas, NumPy, Jupyter, Plotly, Power BI, Tableau, Looker Studio. Web development: Laravel, Livewire, Tailwind CSS, HTML5, CSS, MySQL. Tools: Git, GitHub, VS Code, Figma, LaTeX, n8n, Android Studio." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolkit-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/toolkit-light.svg" /><img src="assets/toolkit-light.svg" width="100%" alt="Languages: Python, R, Java, Kotlin, PHP, JavaScript, SQL. AI and machine learning: PyTorch Geometric, scikit-learn, Hugging Face, FAISS, NLTK. Data and visualization: pandas, NumPy, Jupyter, Plotly, Power BI, Tableau, Looker Studio. Web development: Laravel, Livewire, Tailwind CSS, HTML5, CSS, MySQL. Tools: Git, GitHub, VS Code, Figma, LaTeX, n8n, Android Studio." /></picture>
 
 <details>
 <summary>Plain-text list</summary>
@@ -77,7 +77,7 @@ print(me.mindset())
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/llm-as-a-judge-dialogue-qc">
-        <img src="assets/projects/llm-judge-dark.svg" width="100%" alt="Chat bubbles next to a rubric card" />
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/llm-judge-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/projects/llm-judge-light.svg" /><img src="assets/projects/llm-judge-light.svg" width="100%" alt="Chat bubbles next to a rubric card" /></picture>
       </a>
       <h3><a href="https://github.com/descellia/llm-as-a-judge-dialogue-qc">LLM-as-a-Judge Dialogue QC</a></h3>
       <sub>Internship project · public repository</sub>
@@ -86,7 +86,7 @@ print(me.mindset())
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/vendor-data-enrichment-rag">
-        <img src="assets/projects/rag-dark.svg" width="100%" alt="Documents flowing into retrieval and a ranked list" />
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/rag-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/projects/rag-light.svg" /><img src="assets/projects/rag-light.svg" width="100%" alt="Documents flowing into retrieval and a ranked list" /></picture>
       </a>
       <h3><a href="https://github.com/descellia/vendor-data-enrichment-rag">Vendor Data Enrichment RAG</a></h3>
       <sub>Internship project · public repository</sub>
@@ -97,7 +97,7 @@ print(me.mindset())
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/descellia/dreamore-mobile-app-design">
-        <img src="assets/projects/dreamore-dark.svg" width="100%" alt="Phone with a crescent moon and stars" />
+        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dreamore-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/projects/dreamore-light.svg" /><img src="assets/projects/dreamore-light.svg" width="100%" alt="Phone with a crescent moon and stars" /></picture>
       </a>
       <h3><a href="https://github.com/descellia/dreamore-mobile-app-design">Dreamore</a></h3>
       <sub>HCI project · UI/UX case study</sub>
@@ -129,13 +129,13 @@ print(me.mindset())
   </tr>
 </table>
 
-<img src="assets/neural-network-dark.svg" width="100%" alt="Decorative animated network of nodes. It illustrates research interests and is not a diagram of a specific model." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/neural-network-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/neural-network-light.svg" /><img src="assets/neural-network-light.svg" width="100%" alt="Decorative animated network of nodes. It illustrates research interests and is not a diagram of a specific model." /></picture>
 
 <p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
 
 ## GitHub Analytics
 
-<img src="https://raw.githubusercontent.com/descellia/descellia/output/analytics-dark.svg" width="100%" alt="GitHub analytics: contributions, commits, pull requests and issues, public repositories, stars, contribution streak, and language mix by bytes in public repositories. Updated daily by GitHub Actions." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/analytics-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/analytics-light.svg" /><img src="https://raw.githubusercontent.com/descellia/descellia/output/analytics-light.svg" width="100%" alt="GitHub analytics: contributions, commits, pull requests and issues, public repositories, stars, contribution streak, and language mix by bytes in public repositories. Updated daily by GitHub Actions." /></picture>
 
 <sub>Generated daily from the GitHub API by <a href="https://github.com/descellia/descellia/blob/main/.github/workflows/profile-assets.yml">a GitHub Action</a>. The language mix shows code bytes in public repositories, not skill level.</sub>
 
@@ -143,7 +143,7 @@ print(me.mindset())
 <summary><b>❀ Contribution garden</b></summary>
 <br />
 
-<img src="https://raw.githubusercontent.com/descellia/descellia/output/garden-dark.svg" width="100%" alt="Contribution garden: one plant per week of the last year. Taller plants mean more contributions; flower color follows GitHub's contribution level." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/garden-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/descellia/descellia/output/garden-light.svg" /><img src="https://raw.githubusercontent.com/descellia/descellia/output/garden-light.svg" width="100%" alt="Contribution garden: one plant per week of the last year. Taller plants mean more contributions; flower color follows GitHub's contribution level." /></picture>
 
 Each plant is one week of the last year. Its height grows with that week's contributions, and the flower color follows GitHub's own contribution level. A small dot marks a quiet week.
 
@@ -161,4 +161,4 @@ I'm always open to thoughtful conversations, research collaborations, and opport
 
 <br />
 
-<img src="assets/footer-dark.svg" width="100%" alt="Thank you for stopping by. Descellia Ng." />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg" /><img src="assets/footer-light.svg" width="100%" alt="Thank you for stopping by. Descellia Ng." /></picture>

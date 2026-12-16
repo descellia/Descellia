@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="560" height="460" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Illustration of Descellia at her desk</title>
+<desc id="d">A woman with long dark hair, round glasses and a blush pink sweater types on a laptop at a minimalist desk with a coffee cup, a notebook and a small vase of flowers, next to an arched window.</desc>
+<style>
+
+.tw { transform-box: fill-box; transform-origin: center; animation: twinkle 5s ease-in-out infinite; }
+.tw1 { animation-duration: 4.6s; } .tw2 { animation-duration: 6.2s; animation-delay: -1.4s; }
+.tw3 { animation-duration: 7.4s; animation-delay: -3s; } .tw4 { animation-duration: 5.4s; animation-delay: -2.2s; }
+@keyframes twinkle { 0%, 100% { opacity: .95; transform: scale(1); } 50% { opacity: .35; transform: scale(.62) rotate(25deg); } }
+.ds0 { animation: ds0k 8s ease-in-out -0.00s infinite; }@keyframes ds0k { 0% { stroke-dashoffset: 6; opacity: 0; } 6% { opacity: .95; } 30% { stroke-dashoffset: -55; opacity: .95; } 34%, 100% { stroke-dashoffset: -55; opacity: 0; } }
+.ds1 { animation: ds1k 8s ease-in-out -1.44s infinite; }@keyframes ds1k { 0% { stroke-dashoffset: 6; opacity: 0; } 6% { opacity: .95; } 30% { stroke-dashoffset: -66; opacity: .95; } 34%, 100% { stroke-dashoffset: -66; opacity: 0; } }
+.ds2 { animation: ds2k 8s ease-in-out -2.88s infinite; }@keyframes ds2k { 0% { stroke-dashoffset: 6; opacity: 0; } 6% { opacity: .95; } 30% { stroke-dashoffset: -83; opacity: .95; } 34%, 100% { stroke-dashoffset: -83; opacity: 0; } }
+.ds3 { animation: ds3k 8s ease-in-out -4.32s infinite; }@keyframes ds3k { 0% { stroke-dashoffset: 6; opacity: 0; } 6% { opacity: .95; } 30% { stroke-dashoffset: -55; opacity: .95; } 34%, 100% { stroke-dashoffset: -55; opacity: 0; } }
+.ds4 { animation: ds4k 8s ease-in-out -5.76s infinite; }@keyframes ds4k { 0% { stroke-dashoffset: 6; opacity: 0; } 6% { opacity: .95; } 30% { stroke-dashoffset: -61; opacity: .95; } 34%, 100% { stroke-dashoffset: -61; opacity: 0; } }
+.dn0 { transform-box: fill-box; transform-origin: center; animation: dn0k 8s ease-in-out -0.00s infinite; }@keyframes dn0k { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.45); fill: #FFF4DE; } }
+.dn1 { transform-box: fill-box; transform-origin: center; animation: dn1k 8s ease-in-out -1.60s infinite; }@keyframes dn1k { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.45); fill: #FFF4DE; } }
+.dn2 { transform-box: fill-box; transform-origin: center; animation: dn2k 8s ease-in-out -3.20s infinite; }@keyframes dn2k { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.45); fill: #FFF4DE; } }
+.dn3 { transform-box: fill-box; transform-origin: center; animation: dn3k 8s ease-in-out -4.80s infinite; }@keyframes dn3k { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.45); fill: #FFF4DE; } }
+.dn4 { transform-box: fill-box; transform-origin: center; animation: dn4k 8s ease-in-out -6.40s infinite; }@keyframes dn4k { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.45); fill: #FFF4DE; } }.dp0 { animation: dp0k 14.6s ease-in-out -0.4s infinite alternate; }@keyframes dp0k { from { transform: translate(0, 0); } to { transform: translate(-1px, -34px); } }
+.dp1 { animation: dp1k 8.8s ease-in-out -4.8s infinite alternate; }@keyframes dp1k { from { transform: translate(0, 0); } to { transform: translate(1px, -28px); } }
+.dp2 { animation: dp2k 14.4s ease-in-out -11.5s infinite alternate; }@keyframes dp2k { from { transform: translate(0, 0); } to { transform: translate(-7px, -35px); } }
+.dp3 { animation: dp3k 14.1s ease-in-out -13.9s infinite alternate; }@keyframes dp3k { from { transform: translate(0, 0); } to { transform: translate(7px, -23px); } }
+.dp4 { animation: dp4k 12.7s ease-in-out -8.8s infinite alternate; }@keyframes dp4k { from { transform: translate(0, 0); } to { transform: translate(9px, -23px); } }
+.dp5 { animation: dp5k 9.2s ease-in-out -2.8s infinite alternate; }@keyframes dp5k { from { transform: translate(0, 0); } to { transform: translate(2px, -21px); } }
+.dp6 { animation: dp6k 10.2s ease-in-out -3.2s infinite alternate; }@keyframes dp6k { from { transform: translate(0, 0); } to { transform: translate(-0px, -36px); } }
+.dp7 { animation: dp7k 8.2s ease-in-out -0.1s infinite alternate; }@keyframes dp7k { from { transform: translate(0, 0); } to { transform: translate(6px, -34px); } }
+.dp8 { animation: dp8k 8.3s ease-in-out -1.6s infinite alternate; }@keyframes dp8k { from { transform: translate(0, 0); } to { transform: translate(5px, -22px); } }.cl0 { animation: code 7s ease-in-out -7.00s infinite; }
+.cl1 { animation: code 7s ease-in-out -6.45s infinite; }
+.cl2 { animation: code 7s ease-in-out -5.90s infinite; }
+.cl3 { animation: code 7s ease-in-out -5.35s infinite; }
+.cl4 { animation: code 7s ease-in-out -4.80s infinite; }
+.cl5 { animation: code 7s ease-in-out -4.25s infinite; }
+.cl6 { animation: code 7s ease-in-out -3.70s infinite; }
+.blink { transform-box: fill-box; transform-origin: center; animation: blink 6s infinite; }
+@keyframes blink { 0%, 46%, 50%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+.typing { animation: typing 1.6s ease-in-out infinite; }
+@keyframes typing { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(.8px, -1.6px); } 50% { transform: translate(0, 0); } 75% { transform: translate(-.6px, -1px); } }
+.cl { opacity: .95; }
+@keyframes code { 0%, 8% { opacity: .15; } 18%, 80% { opacity: .95; } 92%, 100% { opacity: .15; } }
+.steam { opacity: .55; animation: steam 4.5s ease-out infinite; }
+.s2 { animation-delay: -1.5s; } .s3 { animation-delay: -3s; }
+@keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 30% { opacity: .65; } 100% { transform: translateY(-12px); opacity: 0; } }
+.vase { transform-box: fill-box; transform-origin: bottom center; animation: sway 9s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+.glow { animation: glow 6s ease-in-out infinite; }
+@keyframes glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.amb, .amb2 { animation: amb 14s ease-in-out infinite alternate; }
+.amb2 { animation-duration: 18s; }
+@keyframes amb { from { opacity: .75; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<defs>
+  <linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF8"/><stop offset="1" stop-color="#FFF4DE"/></linearGradient>
+  <radialGradient id="dorb"><stop offset="0" stop-color="#FFDDDD" stop-opacity=".55"/><stop offset="1" stop-color="#FFDDDD" stop-opacity="0"/></radialGradient>
+  <radialGradient id="wglow"><stop offset="0" stop-color="#FFF4DE" stop-opacity="1"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></radialGradient>
+  <radialGradient id="sglow"><stop offset="0" stop-color="#FFF4DE" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></radialGradient>
+  <clipPath id="dc"><rect width="560" height="460" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#dc)">
+  <circle class="amb" cx="470" cy="70" r="190" fill="url(#dorb)"/>
+  <circle class="amb2" cx="120" cy="150" r="150" fill="url(#wglow)"/>
+  <!-- window -->
+  <path d="M58,262 L58,118 A62,62 0 0 1 182,118 L182,262 Z" fill="#FFF4DE" stroke="#E8C4C4" stroke-width="2"/>
+  <line x1="120" y1="58" x2="120" y2="262" stroke="#E8C4C4" stroke-width="1.5"/>
+  <line x1="58" y1="170" x2="182" y2="170" stroke="#E8C4C4" stroke-width="1.5"/>
+  <path class="tw tw2" d="M96,112 Q97.32,116.68 102,118 Q97.32,119.32 96,124 Q94.68,119.32 90,118 Q94.68,116.68 96,112 Z" fill="#C99A9A" opacity="1"/>
+  <path class="tw tw3" d="M150,205.5 Q150.99,209.01 154.5,210 Q150.99,210.99 150,214.5 Q149.01,210.99 145.5,210 Q149.01,209.01 150,205.5 Z" fill="#C99A9A" opacity="1"/>
+  <path d="M372,74 Q396.0,55.0 420,52" fill="none" stroke="#E8C4C4" stroke-width="0.80" opacity=".9"/>
+<path class="ds0" d="M372,74 Q396.0,55.0 420,52" fill="none" stroke="#C99A9A" stroke-width="1.28" stroke-linecap="round" stroke-dasharray="6 95" stroke-dashoffset="101" opacity="0"/>
+<path d="M420,52 Q444.0,64.0 468,92" fill="none" stroke="#E8C4C4" stroke-width="0.80" opacity=".9"/>
+<path class="ds1" d="M420,52 Q444.0,64.0 468,92" fill="none" stroke="#C99A9A" stroke-width="1.28" stroke-linecap="round" stroke-dasharray="6 106" stroke-dashoffset="112" opacity="0"/>
+<path d="M372,74 Q401.0,93.0 430,128" fill="none" stroke="#E8C4C4" stroke-width="0.80" opacity=".9"/>
+<path class="ds2" d="M372,74 Q401.0,93.0 430,128" fill="none" stroke="#C99A9A" stroke-width="1.28" stroke-linecap="round" stroke-dasharray="6 123" stroke-dashoffset="129" opacity="0"/>
+<path d="M430,128 Q449.0,102.0 468,92" fill="none" stroke="#E8C4C4" stroke-width="0.80" opacity=".9"/>
+<path class="ds3" d="M430,128 Q449.0,102.0 468,92" fill="none" stroke="#C99A9A" stroke-width="1.28" stroke-linecap="round" stroke-dasharray="6 95" stroke-dashoffset="101" opacity="0"/>
+<path d="M468,92 Q484.0,108.0 500,140" fill="none" stroke="#E8C4C4" stroke-width="0.80" opacity=".9"/>
+<path class="ds4" d="M468,92 Q484.0,108.0 500,140" fill="none" stroke="#C99A9A" stroke-width="1.28" stroke-linecap="round" stroke-dasharray="6 101" stroke-dashoffset="107" opacity="0"/>
+<circle cx="372" cy="74" r="9.6" fill="#FFF4DE" opacity=".55"/>
+<circle class="dn0" cx="372" cy="74" r="3.7" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.72"/>
+<circle cx="420" cy="52" r="7.5" fill="#FFF4DE" opacity=".55"/>
+<circle class="dn1" cx="420" cy="52" r="2.9" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.72"/>
+<circle cx="468" cy="92" r="7.5" fill="#FFF4DE" opacity=".55"/>
+<circle class="dn2" cx="468" cy="92" r="2.9" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.72"/>
+<circle cx="430" cy="128" r="9.6" fill="#FFF4DE" opacity=".55"/>
+<circle class="dn3" cx="430" cy="128" r="3.7" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.72"/>
+<circle cx="500" cy="140" r="7.5" fill="#FFF4DE" opacity=".55"/>
+<circle class="dn4" cx="500" cy="140" r="2.9" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.72"/>
+  <circle class="dp0" cx="426.9" cy="208.4" r="2.1" fill="#C99A9A" opacity="0.67"/>
+<circle class="dp1" cx="523.0" cy="189.8" r="2.3" fill="#C99A9A" opacity="0.44"/>
+<circle class="dp2" cx="243.9" cy="103.3" r="1.5" fill="#C99A9A" opacity="0.41"/>
+<circle class="dp3" cx="425.2" cy="85.3" r="1.1" fill="#C99A9A" opacity="0.43"/>
+<circle class="dp4" cx="326.8" cy="252.3" r="1.8" fill="#C99A9A" opacity="0.68"/>
+<circle class="dp5" cx="508.1" cy="119.8" r="1.6" fill="#C99A9A" opacity="0.37"/>
+<circle class="dp6" cx="241.0" cy="195.6" r="1.5" fill="#C99A9A" opacity="0.52"/>
+<circle class="dp7" cx="451.4" cy="71.4" r="2.4" fill="#C99A9A" opacity="0.65"/>
+<circle class="dp8" cx="349.9" cy="175.7" r="1.1" fill="#C99A9A" opacity="0.68"/>
+  <rect x="0" y="420" width="560" height="40" fill="#F0DEDA" opacity=".7"/>
+  <!-- chair -->
+  <rect x="116" y="214" width="30" height="136" rx="14" fill="#E8C4C4"/>
+  <rect x="112" y="336" width="98" height="12" rx="6" fill="#E8C4C4"/>
+  <rect x="150" y="348" width="6" height="74" rx="3" fill="#DCC0BB"/>
+  <!-- legs -->
+  <path d="M150,330 C176,330 212,334 230,346 L236,356 C228,362 212,358 196,352 L150,346 Z" fill="#5C4B4B"/>
+  <path d="M218,346 C226,372 228,398 226,418 L238,418 C242,396 240,370 236,350 Z" fill="#5C4B4B"/>
+  <path d="M224,416 L248,416 Q254,422 248,424 L222,424 Z" fill="#524343"/>
+  <!-- torso -->
+  <path d="M146,262 Q146,228 176,222 L196,222 Q216,228 220,256 L218,336 L146,336 Z" fill="#F7D3D1"/>
+  <path d="M146,262 Q146,236 162,226 Q156,262 158,336 L146,336 Z" fill="#EDBDBB" opacity=".8"/>
+  <rect x="177" y="204" width="17" height="24" rx="7" fill="#EBC3AE"/>
+  <path d="M174,222 L186,236 L198,222 Z" fill="#FFF4DE" stroke="#E8C4C4" stroke-width=".8"/>
+  <g transform="translate(1 9)">
+  <!-- hair (back) -->
+  <path d="M188,132 C158,130 140,160 142,198 C144,244 134,282 140,318 L176,320 C170,284 170,240 174,206 C176,186 180,170 190,162 Z" fill="#2E2322"/>
+  <!-- face -->
+  <ellipse cx="193" cy="172" rx="27" ry="32" fill="#F6DCCB"/>
+  <ellipse cx="207" cy="187" rx="6" ry="3.4" fill="#F2B6B1" opacity=".55"/>
+  <g class="blink"><ellipse cx="205" cy="174" rx="2.5" ry="3.1" fill="#2E2322"/></g>
+  <path d="M200,169.5 Q205,167.5 210,170" fill="none" stroke="#2E2322" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M199,162 Q205,158.5 212,161.5" fill="none" stroke="#4A3836" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M217,176 Q221,183 216,186" fill="none" stroke="#EBC3AE" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M206,195 Q211,198 215,194" fill="none" stroke="#C98282" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- glasses: thin rose-gold frames -->
+  <circle cx="205" cy="174" r="8.6" fill="none" stroke="#C9A08F" stroke-width="1.2"/>
+  <path d="M213.6,173 Q216,171 218,172" fill="none" stroke="#C9A08F" stroke-width="1.2"/>
+  <path d="M196.4,173 L176,170" fill="none" stroke="#C9A08F" stroke-width="1.1"/>
+  <!-- hair (top, fringe) -->
+  <path d="M166,176 C160,142 184,126 206,134 C222,140 227,156 222,168 C214,156 200,149 188,152 C178,155 171,164 170,180 Z" fill="#2E2322"/>
+  <path d="M174,150 C184,138 200,136 212,142" fill="none" stroke="#4A3836" stroke-width="1.4" opacity=".8"/>
+  </g>
+  <!-- desk -->
+  <rect x="160" y="330" width="380" height="12" rx="4" fill="#EAD3CF"/>
+  <rect x="172" y="342" width="356" height="6" fill="#DCC0BB"/>
+  <rect x="188" y="348" width="7" height="74" rx="3" fill="#DCC0BB"/>
+  <rect x="506" y="348" width="7" height="74" rx="3" fill="#DCC0BB"/>
+  <!-- laptop -->
+  <ellipse class="glow" cx="300" cy="285" rx="80" ry="60" fill="url(#sglow)"/>
+  <polygon points="268,323 350,323 362,247 292,241" fill="#3B3033" stroke="#C9BAB5" stroke-width="3" stroke-linejoin="round"/>
+  <line class="cl cl0" x1="292.5" y1="254.4" x2="324.1" y2="256.6" stroke="#FFDDDD" stroke-width="3" stroke-linecap="round"/><line class="cl cl1" x1="289.9" y1="263.4" x2="335.6" y2="266.1" stroke="#FFF4DE" stroke-width="3" stroke-linecap="round"/><line class="cl cl2" x1="291.8" y1="272.6" x2="316.9" y2="273.9" stroke="#C99A9A" stroke-width="3" stroke-linecap="round"/><line class="cl cl3" x1="289.3" y1="281.5" x2="329.4" y2="283.2" stroke="#FFDDDD" stroke-width="3" stroke-linecap="round"/><line class="cl cl4" x1="282.2" y1="290.3" x2="300.8" y2="290.9" stroke="#FFF4DE" stroke-width="3" stroke-linecap="round"/><line class="cl cl5" x1="284.4" y1="299.4" x2="328.4" y2="300.4" stroke="#E8C4C4" stroke-width="3" stroke-linecap="round"/><line class="cl cl6" x1="277.1" y1="308.3" x2="309.0" y2="308.7" stroke="#FFDDDD" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="244,330 366,330 358,323 252,323" fill="#DCD1CD" stroke="#C9BAB5" stroke-width="1"/>
+  <!-- arm and hand (typing) -->
+  <g class="typing">
+    <path d="M204,240 C222,262 224,290 232,306 C244,318 258,322 272,322" fill="none" stroke="#EDBDBB" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M204,240 C222,262 224,290 232,306 C244,318 258,322 270,322" fill="none" stroke="#F7D3D1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="280" cy="322" rx="8" ry="4.4" fill="#F6DCCB"/>
+  </g>
+  <!-- notebook, coffee -->
+  <rect x="404" y="324" width="64" height="6" rx="2" fill="#E8C4C4"/>
+  <rect x="408" y="319" width="58" height="5" rx="2" fill="#FFF4DE" stroke="#E8C4C4" stroke-width=".8"/>
+  <path d="M424,293 L448,293 L446,318 Q445,320 443,320 L429,320 Q427,320 426,318 Z" fill="#FFF4DE" stroke="#C99A9A" stroke-width="1.2"/>
+  <path d="M447,298 Q457,299 456,307 Q455,313 446,312" fill="none" stroke="#C99A9A" stroke-width="1.6"/>
+  <ellipse cx="436" cy="294" rx="11.5" ry="2.4" fill="#A5847A"/>
+  <path class="steam s1" d="M430,286 C426,278 434,272 430,262" fill="none" stroke="#C99A9A" stroke-width="1.6" stroke-linecap="round"/>
+  <path class="steam s2" d="M438,286 C434,277 442,271 438,258" fill="none" stroke="#C99A9A" stroke-width="1.6" stroke-linecap="round"/>
+  <path class="steam s3" d="M445,286 C441,279 448,274 445,266" fill="none" stroke="#C99A9A" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- flowers -->
+  <g class="vase">
+    <path d="M500,330 C484,330 484,306 494,300 L506,300 C516,306 516,330 500,330 Z" fill="#F8ECE8" stroke="#C99A9A" stroke-width="1.2"/>
+    <path d="M498,300 C494,282 486,270 482,256" fill="none" stroke="#E8C4C4" stroke-width="1.4"/>
+    <path d="M502,300 C504,280 512,266 518,252" fill="none" stroke="#E8C4C4" stroke-width="1.4"/>
+    <path d="M500,300 C500,286 499,274 500,264" fill="none" stroke="#E8C4C4" stroke-width="1.4"/>
+    <ellipse cx="490" cy="282" rx="6" ry="2.6" fill="#F8ECE8" stroke="#E8C4C4" stroke-width=".7" transform="rotate(-40 490 282)"/>
+    <g><ellipse cx="482" cy="247.05" rx="3.78" ry="5.3999999999999995" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(0.0 482 252)"/><ellipse cx="482" cy="247.05" rx="3.78" ry="5.3999999999999995" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(72.0 482 252)"/><ellipse cx="482" cy="247.05" rx="3.78" ry="5.3999999999999995" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(144.0 482 252)"/><ellipse cx="482" cy="247.05" rx="3.78" ry="5.3999999999999995" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(216.0 482 252)"/><ellipse cx="482" cy="247.05" rx="3.78" ry="5.3999999999999995" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(288.0 482 252)"/><circle cx="482" cy="252" r="2.5200000000000005" fill="#FFF4DE"/></g>
+    <g><ellipse cx="518" cy="243.6" rx="3.36" ry="4.8" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(0.0 518 248)"/><ellipse cx="518" cy="243.6" rx="3.36" ry="4.8" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(72.0 518 248)"/><ellipse cx="518" cy="243.6" rx="3.36" ry="4.8" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(144.0 518 248)"/><ellipse cx="518" cy="243.6" rx="3.36" ry="4.8" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(216.0 518 248)"/><ellipse cx="518" cy="243.6" rx="3.36" ry="4.8" fill="#FFDDDD" stroke="#C99A9A" stroke-width="0.8" transform="rotate(288.0 518 248)"/><circle cx="518" cy="248" r="2.24" fill="#FFF4DE"/></g>
+    <g><ellipse cx="500" cy="256.425" rx="2.73" ry="3.9" fill="#FFF4DE" stroke="#C99A9A" stroke-width="0.8" transform="rotate(0.0 500 260)"/><ellipse cx="500" cy="256.425" rx="2.73" ry="3.9" fill="#FFF4DE" stroke="#C99A9A" stroke-width="0.8" transform="rotate(72.0 500 260)"/><ellipse cx="500" cy="256.425" rx="2.73" ry="3.9" fill="#FFF4DE" stroke="#C99A9A" stroke-width="0.8" transform="rotate(144.0 500 260)"/><ellipse cx="500" cy="256.425" rx="2.73" ry="3.9" fill="#FFF4DE" stroke="#C99A9A" stroke-width="0.8" transform="rotate(216.0 500 260)"/><ellipse cx="500" cy="256.425" rx="2.73" ry="3.9" fill="#FFF4DE" stroke="#C99A9A" stroke-width="0.8" transform="rotate(288.0 500 260)"/><circle cx="500" cy="260" r="1.8200000000000003" fill="#FFDDDD"/></g>
+  </g>
+</g>
+<rect x=".5" y=".5" width="559" height="459" rx="28" fill="none" stroke="#F0DEDA"/>
+
+</svg>

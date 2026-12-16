@@ -241,10 +241,10 @@ def analytics(s: dict, theme: str) -> str:
               f'Share of code bytes in public repositories</text>')
 
     def panel(x, w, title):
-        return (f'<rect x="{x}" y="16" width="{w}" height="{H - 32}" rx="20" fill="{st["surface"]}" stroke="{st["border"]}"/>'
+        return (f'<rect x="{x}" y="16" width="{w}" height="{H - 32}" rx="20" fill="none" stroke="{st["border"]}"/>'
                 f'<text x="{x + 20}" y="54" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="22" fill="{st["title"]}">{title}</text>')
 
-    body = (f'<rect width="{W}" height="{H}" rx="24" fill="{st["bg"]}"/>'
+    body = (f'<rect width="{W}" height="{H}" rx="24" fill="none"/>'
             + panel(16, 312, "Overview") + panel(344, 312, "Streak") + panel(672, 312, "Language mix")
             + "".join(p1) + p2 + "".join(p3))
     texts = "".join(r[1] for r in rows) + "0123456789,.% ·" + "day streakLongest streak Active days" + \
@@ -321,7 +321,7 @@ def garden(s: dict, theme: str) -> str:
     title = "Contribution garden"
     caption = f"{s['total']:,} contributions in the last year · one plant per week, taller means more activity"
     body = f"""
-<rect width="{W}" height="{H}" rx="24" fill="{st['bg']}" stroke="{st['border']}"/>
+<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="24" fill="none" stroke="{st['border']}"/>
 <text x="40" y="48" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="24" fill="{st['title']}">{title}</text>
 <text x="40" y="72" font-family="{SANS_STACK}" font-weight="500" font-size="13" fill="{st['muted']}">{caption}</text>
 {''.join(petals)}

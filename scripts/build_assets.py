@@ -21,7 +21,7 @@ from brand import (
 
 ASSETS = ROOT / "assets"
 # The profile uses one dark look in both GitHub themes. Add "light" to build light variants too.
-BUILD_THEMES = ("dark",)
+BUILD_THEMES = ("light", "dark")
 
 NAME = "Descellia Ng"
 SUBTITLE = "Computer Science Student · Data & AI Enthusiast"
@@ -407,7 +407,6 @@ def footer(theme: str) -> str:
     body = f"""
 <defs>{bg}<clipPath id="fc"><rect width="{W}" height="{H}" rx="28"/></clipPath></defs>
 <g clip-path="url(#fc)">
-  <rect width="{W}" height="{H}" fill="url(#fbg)"/>
   {wav}
   {par}
   {sparks}
@@ -424,7 +423,7 @@ def footer(theme: str) -> str:
 def build_core():
     for th in BUILD_THEMES:
         write(ASSETS / f"footer-{th}.svg", footer(th))
-    write(ASSETS / "header-dark.svg", header_v2())
+        write(ASSETS / f"header-{th}.svg", header_v2(th))
     write(ASSETS / "monogram.svg", monogram())
     write(ASSETS / "divider.svg", divider())
 
@@ -484,13 +483,12 @@ def developer(theme: str) -> str:
     body = f"""
 <defs>
   <linearGradient id="dbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{bg_a}"/><stop offset="1" stop-color="{bg_b}"/></linearGradient>
-  <radialGradient id="dorb"><stop offset="0" stop-color="{BLUSH}" stop-opacity="{'.9' if light else '.14'}"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="dorb"><stop offset="0" stop-color="{BLUSH}" stop-opacity="{'.55' if light else '.14'}"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
   <radialGradient id="wglow"><stop offset="0" stop-color="{wall_glow}" stop-opacity="{'1' if light else '.22'}"/><stop offset="1" stop-color="{wall_glow}" stop-opacity="0"/></radialGradient>
   <radialGradient id="sglow"><stop offset="0" stop-color="{IVORY}" stop-opacity=".55"/><stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>
   <clipPath id="dc"><rect width="{W}" height="{H}" rx="28"/></clipPath>
 </defs>
 <g clip-path="url(#dc)">
-  <rect width="{W}" height="{H}" fill="url(#dbg)"/>
   <circle class="amb" cx="470" cy="70" r="190" fill="url(#dorb)"/>
   <circle class="amb2" cx="120" cy="150" r="150" fill="url(#wglow)"/>
   <!-- window -->
@@ -612,11 +610,10 @@ def card(W, H, theme, inner, cid, rx=24):
     return f"""
 <defs>
   <linearGradient id="{cid}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>
-  <radialGradient id="{cid}o"><stop offset="0" stop-color="{BLUSH}" stop-opacity="{'.85' if light else '.12'}"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="{cid}o"><stop offset="0" stop-color="{BLUSH}" stop-opacity="{'.55' if light else '.12'}"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
   <clipPath id="{cid}c"><rect width="{W}" height="{H}" rx="{rx}"/></clipPath>
 </defs>
 <g clip-path="url(#{cid}c)">
-  <rect width="{W}" height="{H}" fill="url(#{cid}g)"/>
   <circle cx="{W * .86:.0f}" cy="{H * .12:.0f}" r="{max(W, H) * .42:.0f}" fill="url(#{cid}o)"/>
   {inner}
 </g>
@@ -905,19 +902,25 @@ LINKEDIN_GLYPH = '<rect x="2" y="2" width="20" height="20" rx="4.5" fill="none" 
 EMAIL_GLYPH = '<rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>' \
               '<path d="M3.5,6.5 L12,13 L20.5,6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>'
 
-BADGES = [  # (key, label, background, foreground, glyph); dark backgrounds get a blush outline
-    ("linkedin", "LinkedIn", "#F7C9D1", "#2A2024", LINKEDIN_GLYPH),
-    ("email", "Email", IVORY, "#2A2024", EMAIL_GLYPH),
-    ("github", "GitHub", "#0E1016", "#F3C4CC", None),
-    ("instagram", "Instagram", "#0E1016", "#F3C4CC", None),
-]
+BADGES = [("linkedin", "LinkedIn", LINKEDIN_GLYPH), ("email", "Email", EMAIL_GLYPH),
+          ("github", "GitHub", None), ("instagram", "Instagram", None)]
+
+# (fill, outline, foreground) per theme. Filled pills for the two primary contacts,
+# outlined pills with a transparent inside for the rest, so nothing paints a dark block.
+BADGE_STYLES = {
+    "light": {"linkedin": ("#F7C9D1", "#F7C9D1", "#2A2024"), "email": (IVORY, MUTED_ROSE, "#2A2024"),
+              "github": ("none", DUSTY_ROSE, ROSE_BROWN), "instagram": ("none", DUSTY_ROSE, ROSE_BROWN)},
+    "dark": {"linkedin": ("#F7C9D1", "#F7C9D1", "#2A2024"), "email": (IVORY, IVORY, "#2A2024"),
+             "github": ("none", "#F3C4CC", "#F3C4CC"), "instagram": ("none", "#F3C4CC", "#F3C4CC")},
+}
 
 
-def badge(key, label, bg, fg, glyph):
+def badge(key, label, glyph, theme):
     W, H = 176, 46
+    bg, outline, fg = BADGE_STYLES[theme][key]
     g = f'<g color="{fg}">{glyph}</g>' if glyph else f'<path d="{icon_path(key)}" fill="{fg}"/>'
     body = f"""
-<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="23" fill="{bg}" stroke="{'#F3C4CC' if bg == '#0E1016' else bg}" stroke-width="1.3"/>
+<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="23" fill="{bg}" stroke="{outline}" stroke-width="1.3"/>
 <g transform="translate(20 12) scale(.92)">{g}</g>
 <text x="54" y="29.5" font-family="{SANS_STACK}" font-weight="700" font-size="15.5" fill="{fg}" letter-spacing=".2">{label}</text>
 """
@@ -931,8 +934,8 @@ def build_more():
         write(ASSETS / "projects" / f"llm-judge-{th}.svg", cover_judge(th))
         write(ASSETS / "projects" / f"rag-{th}.svg", cover_rag(th))
         write(ASSETS / "projects" / f"dreamore-{th}.svg", cover_dreamore(th))
-    for key, label, bg, fg, glyph in BADGES:
-        write(ASSETS / "icons" / f"{key}.svg", badge(key, label, bg, fg, glyph))
+        for key, label, glyph in BADGES:
+            write(ASSETS / "icons" / f"{key}-{th}.svg", badge(key, label, glyph, th))
 
 
 
@@ -1006,15 +1009,15 @@ def typing_block(lines, cx, y, size, color, cursor_color, prefix="> ", pid="ty")
     return "", "".join(parts), "\n".join(css)
 
 
-def hero_constellation(nodes, edges, prefix, base_delay):
+def hero_constellation(nodes, edges, prefix, base_delay, ink=INK, halo=IVORY, line=MUTED_ROSE):
     out, css = [], []
     for a, b in edges:
         (x1, y1), (x2, y2) = nodes[a], nodes[b]
-        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{MUTED_ROSE}" stroke-width=".9" opacity=".45"/>')
+        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{line}" stroke-width=".9" opacity=".45"/>')
     for k, (x, y) in enumerate(nodes):
         cls = f"{prefix}{k}"
-        out.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{IVORY}" opacity=".08"/>'
-                   f'<circle class="{cls}" cx="{x}" cy="{y}" r="3.6" fill="{INK}"/>')
+        out.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{halo}" opacity=".08"/>'
+                   f'<circle class="{cls}" cx="{x}" cy="{y}" r="3.6" fill="{ink}"/>')
         css.append(f".{cls} {{ transform-box: fill-box; transform-origin: center; animation: hglow 7s ease-in-out {-(base_delay + k * 1.1):.1f}s infinite; }}")
     return "".join(out), "\n".join(css)
 
@@ -1028,7 +1031,18 @@ def text_width(font_file: str, text: str, size: float, letter_spacing: float = 0
     return sum(hmtx[cmap[ord(c)]][0] for c in text if ord(c) in cmap) * size / upm + letter_spacing * len(text)
 
 
-def header_v2() -> str:
+HERO_PALETTES = {
+    # ink: name, tagline, sparkles; pink: subtitles, frame, orbit; cursor: typing caret
+    "dark": {"ink": INK, "pink": PINK, "cursor": IVORY, "spark": INK, "line": MUTED_ROSE, "halo": IVORY,
+             "glow_a": ".28", "glow_b": ".12"},
+    "light": {"ink": CHARCOAL, "pink": ROSE_BROWN, "cursor": DUSTY_ROSE, "spark": DUSTY_ROSE, "line": DUSTY_ROSE,
+              "halo": DUSTY_ROSE, "glow_a": ".18", "glow_b": ".28"},
+}
+
+
+def header_v2(theme: str = "dark") -> str:
+    P = HERO_PALETTES[theme]
+    INK, PINK = P["ink"], P["pink"]
     W, H = 1000, 528
     cx = W / 2
     # orbit emblem
@@ -1038,24 +1052,24 @@ def header_v2() -> str:
     left_edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0), (1, 3), (4, 5)]
     right_nodes = [(930, 98), (890, 124), (842, 150), (818, 196), (872, 186), (922, 158)]
     right_edges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (1, 5)]
-    lnet, lcss = hero_constellation(left_nodes, left_edges, "hl", 0)
-    rnet, rcss = hero_constellation(right_nodes, right_edges, "hr", 3)
-    par, pcss = particles(12, (60, 40, 940, 460), "dark", "h2", 9)
-    tdefs, tbody, tcss = typing_block(HERO_LINES, cx, 474, 19, PINK, IVORY)
+    lnet, lcss = hero_constellation(left_nodes, left_edges, "hl", 0, P["spark"], P["halo"], P["line"])
+    rnet, rcss = hero_constellation(right_nodes, right_edges, "hr", 3, P["spark"], P["halo"], P["line"])
+    par, pcss = particles(12, (60, 40, 940, 460), theme, "h2", 9)
+    tdefs, tbody, tcss = typing_block(HERO_LINES, cx, 474, 19, PINK, P["cursor"])
     sub_l, sub_r = "Computer Science Student", "Data & AI Enthusiast"
     sub_2 = "Passionate About Intelligent Systems"
     gap = 26
     w_l, w_r = text_width("Manrope-Medium.woff2", sub_l, 23, .3), text_width("Manrope-Medium.woff2", sub_r, 23, .3)
     x_l = cx - (w_l + 2 * gap + w_r) / 2
     x_star = x_l + w_l + gap
-    sparks = (sparkle(282, 150, 7, INK, "tw tw2") + sparkle(748, 176, 6.5, INK, "tw tw3")
-              + sparkle(330, 60, 3, INK, "tw tw1") + sparkle(690, 74, 3.5, INK, "tw tw4")
-              + sparkle(70, 300, 3, INK, "tw tw3") + sparkle(940, 330, 3, INK, "tw tw2"))
+    sp = P["spark"]
+    sparks = (sparkle(282, 150, 7, sp, "tw tw2") + sparkle(748, 176, 6.5, sp, "tw tw3")
+              + sparkle(330, 60, 3, sp, "tw tw1") + sparkle(690, 74, 3.5, sp, "tw tw4")
+              + sparkle(70, 300, 3, sp, "tw tw3") + sparkle(940, 330, 3, sp, "tw tw2"))
     body = f"""
 <defs>
-  <linearGradient id="h2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11141B"/><stop offset=".55" stop-color="#0E1016"/><stop offset="1" stop-color="#17121A"/></linearGradient>
-  <radialGradient id="h2glowA"><stop offset="0" stop-color="{DUSTY_ROSE}" stop-opacity=".28"/><stop offset="1" stop-color="{DUSTY_ROSE}" stop-opacity="0"/></radialGradient>
-  <radialGradient id="h2glowB"><stop offset="0" stop-color="{BLUSH}" stop-opacity=".12"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="h2glowA"><stop offset="0" stop-color="{DUSTY_ROSE}" stop-opacity="{P['glow_a']}"/><stop offset="1" stop-color="{DUSTY_ROSE}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="h2glowB"><stop offset="0" stop-color="{BLUSH}" stop-opacity="{P['glow_b']}"/><stop offset="1" stop-color="{BLUSH}" stop-opacity="0"/></radialGradient>
   <radialGradient id="h2star"><stop offset="0" stop-color="{IVORY}" stop-opacity=".55"/><stop offset="1" stop-color="{IVORY}" stop-opacity="0"/></radialGradient>
   <linearGradient id="h2fadeL" gradientUnits="userSpaceOnUse" x1="330" y1="0" x2="484" y2="0"><stop offset="0" stop-color="{PINK}" stop-opacity="0"/><stop offset="1" stop-color="{PINK}"/></linearGradient>
   <linearGradient id="h2fadeR" gradientUnits="userSpaceOnUse" x1="516" y1="0" x2="670" y2="0"><stop offset="0" stop-color="{PINK}"/><stop offset="1" stop-color="{PINK}" stop-opacity="0"/></linearGradient>
@@ -1063,13 +1077,12 @@ def header_v2() -> str:
   {tdefs}
 </defs>
 <g clip-path="url(#h2clip)">
-  <rect width="{W}" height="{H}" fill="url(#h2bg)"/>
-  <circle class="amb1" cx="960" cy="40" r="300" fill="url(#h2glowA)"/>
-  <circle class="amb2" cx="30" cy="480" r="280" fill="url(#h2glowA)"/>
-  <circle cx="500" cy="250" r="380" fill="url(#h2glowB)"/>
-  <path d="M0,290 C60,270 120,230 150,170" fill="none" stroke="{MUTED_ROSE}" stroke-width=".9" opacity=".35"/>
-  <path d="M0,300 C70,284 128,246 160,186" fill="none" stroke="{MUTED_ROSE}" stroke-width=".6" opacity=".2"/>
-  <path d="M1000,276 C944,256 900,226 880,196" fill="none" stroke="{MUTED_ROSE}" stroke-width=".9" opacity=".35"/>
+  <circle class="amb1" cx="830" cy="150" r="170" fill="url(#h2glowA)"/>
+  <circle class="amb2" cx="170" cy="380" r="160" fill="url(#h2glowA)"/>
+  <circle cx="500" cy="230" r="230" fill="url(#h2glowB)"/>
+  <path d="M0,290 C60,270 120,230 150,170" fill="none" stroke="{P['line']}" stroke-width=".9" opacity=".35"/>
+  <path d="M0,300 C70,284 128,246 160,186" fill="none" stroke="{P['line']}" stroke-width=".6" opacity=".2"/>
+  <path d="M1000,276 C944,256 900,226 880,196" fill="none" stroke="{P['line']}" stroke-width=".9" opacity=".35"/>
   {lnet}{rnet}{par}{sparks}
 </g>
 <rect x="18" y="18" width="{W - 36}" height="{H - 36}" rx="20" fill="none" stroke="{PINK}" stroke-width="1.1" opacity=".55"/>
@@ -1081,17 +1094,17 @@ def header_v2() -> str:
 </g>
 <circle class="breathe" cx="{ox}" cy="{oy}" r="30" fill="url(#h2star)"/>
 <g class="breathe">{sparkle(ox, oy, 23, INK)}</g>
-{sparkle(ox + 64, oy - 30, 7, INK, 'tw tw1')}
+{sparkle(ox + 64, oy - 30, 7, P['spark'], 'tw tw1')}
 <!-- text -->
 <text x="{cx}" y="248" text-anchor="middle" font-family="{SERIF_STACK}" font-weight="600" font-size="86" fill="{INK}" letter-spacing=".5">{NAME}</text>
 <text x="{x_l:.1f}" y="310" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_l}</text>
-{sparkle(round(x_star, 1), 302, 7, INK, 'tw tw2')}
+{sparkle(round(x_star, 1), 302, 7, P['spark'], 'tw tw2')}
 <text x="{x_star + gap:.1f}" y="310" font-family="{SANS_STACK}" font-weight="500" font-size="23" fill="{PINK}" letter-spacing=".3">{sub_r.replace('&', '&amp;')}</text>
 <text x="{cx}" y="344" text-anchor="middle" font-family="{SANS_STACK}" font-weight="500" font-size="19" fill="{PINK}" opacity=".82" letter-spacing=".4">{sub_2}</text>
 <text x="{cx}" y="396" text-anchor="middle" font-family="{SERIF_STACK}" font-style="italic" font-weight="500" font-size="31" fill="{INK}">{TAGLINE}</text>
 <line x1="330" y1="432" x2="484" y2="432" stroke="url(#h2fadeL)" stroke-width="1.2"/>
 <line x1="516" y1="432" x2="670" y2="432" stroke="url(#h2fadeR)" stroke-width="1.2"/>
-{sparkle(cx, 432, 7, INK, 'tw tw3')}
+{sparkle(cx, 432, 7, P['spark'], 'tw tw3')}
 {tbody}
 """
     css = fonts_css({

@@ -160,7 +160,6 @@
 </style>
 
 <defs>
-  <linearGradient id="h2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#11141B"/><stop offset=".55" stop-color="#0E1016"/><stop offset="1" stop-color="#17121A"/></linearGradient>
   <radialGradient id="h2glowA"><stop offset="0" stop-color="#C99A9A" stop-opacity=".28"/><stop offset="1" stop-color="#C99A9A" stop-opacity="0"/></radialGradient>
   <radialGradient id="h2glowB"><stop offset="0" stop-color="#FFDDDD" stop-opacity=".12"/><stop offset="1" stop-color="#FFDDDD" stop-opacity="0"/></radialGradient>
   <radialGradient id="h2star"><stop offset="0" stop-color="#FFF4DE" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4DE" stop-opacity="0"/></radialGradient>
@@ -170,10 +169,9 @@
   
 </defs>
 <g clip-path="url(#h2clip)">
-  <rect width="1000" height="528" fill="url(#h2bg)"/>
-  <circle class="amb1" cx="960" cy="40" r="300" fill="url(#h2glowA)"/>
-  <circle class="amb2" cx="30" cy="480" r="280" fill="url(#h2glowA)"/>
-  <circle cx="500" cy="250" r="380" fill="url(#h2glowB)"/>
+  <circle class="amb1" cx="830" cy="150" r="170" fill="url(#h2glowA)"/>
+  <circle class="amb2" cx="170" cy="380" r="160" fill="url(#h2glowA)"/>
+  <circle cx="500" cy="230" r="230" fill="url(#h2glowB)"/>
   <path d="M0,290 C60,270 120,230 150,170" fill="none" stroke="#E8C4C4" stroke-width=".9" opacity=".35"/>
   <path d="M0,300 C70,284 128,246 160,186" fill="none" stroke="#E8C4C4" stroke-width=".6" opacity=".2"/>
   <path d="M1000,276 C944,256 900,226 880,196" fill="none" stroke="#E8C4C4" stroke-width=".9" opacity=".35"/>

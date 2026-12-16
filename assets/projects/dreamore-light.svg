@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Dreamore cover</title>
+<desc id="d">A phone showing a crescent moon and stars, representing the Dreamore app design.</desc>
+<style>
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; src: url(data:font/woff2;base64,d09GMgABAAAAAAQsABAAAAAAB6QAAAPTAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiAbIBwqBmA/U1RBVF4AfBEICoZ0hTwBNgIkAzwLIAAEIAVyByAMBxu2BVFUUDZA/FiIt3sxe6h0MT4OCJ7nv9P/tc9M0nZOVCspgEyuXPmC/MIzVFz8PsDp/zLYwvXZPXBMdVG8AWaADWc47LIom0YU8AQHFF00Htn2wgF/t5Y6GmENxm6tR8+WRgAXACAoIhAEmtA8xiKNDGT6zPldRGIChAFACtpPAao8z4alOzaRlAhksKn65EIcoE6qPmCe2lpGqJIgKIiC2Q06zg0BL5LFE8a//4/DfXcpAQRA+dUZIAsHghCJAuIwgDzU7tVrdgjwF8yfiRfBSQpFKECJKReCjIC8DBhug3rWBRSN7zV9QQHGBgpRP9NkDZCADwMnWZSzjJWsZSOb2ckengiHIcSy4asIfyeuc7WrXOkSF+lC4GaChOEFUIAZzaOBv0FmAXFYDwwUKgxBpEIELgAPNw0j0ZNiWd6CGE9Mkst0aYfbXOZ2rFjvWnpyUgotLIemSxccndLnTMCR8Z5zpkSOTlonx+HIRJ5scsqnEhwT4PLG9etzPsjU4+ODUNOtRRuWuJXGXcA3Q8wjz2mNdghj0tFPFjdX6QKdo7KMo/dbJ+9N3Yf/GBkOuxhaAUqfM/XB43pwQHdfdlX8Fdck9uq+fqvn8qsTLr0yrmvpyefl6Av6nOc48mz3fr1nvetyA2duPTNcWdLcHi5uKmFe1PQls9vjYtYOnBm4UQ7ExbV1zJnWuXzj6E0jkmHLgkZ7WvDyIGFjfXBG2+VtwRRH2WPVNSPtAW3NMMht2zkcXNpTe3aZ3lrz64qByOk7FgdC+XbJBq32DDvdQXfHK8fu7jDHn+pgd8Ws/MCM8u+ui8e25/RkPdBByL8oFDNV5igqq5zWdltRoCy/qKZhQfDmzltyXktL/TTn1tm35H6alvYoVqY4IjRaWTNiXxyqGW7yEBEM25fYNSNB9qJm2w5eHJTG5qbQ4PYpKIoa3bpl6cjASFv79PqG4PQ2etzS7VuQqXo55XFr3Ya71r1VH3hr3ca71j6uX0pet/ORde/Obvh2365HKI7yv5MfeM/vfy+Q/w5zNyZU3zs6n5Hi49lL0jM6srM7MtKXoPyYgBOPFxWBBeLx+YBuUMVGFKfFlMNyNwKoOrP/bNTqUW/Lb5GG8SXA2Y9vv1p1PfPhz2SELy6Tty1ZAwWAwGdvB9WXgPj/vBIILPMGZQNDNiRYu4EZwJCqm4BVqtMdOO+VAD5DAC8FGCSglhe6mB2EMBAzyuwBk0rAhafYDAG90JR/kg8LPx2sZDU72cBSttHLStaymjXsYA47WMoG1rKcDjazkaVswgCAcFQBArs/KeHdPA8A) format('woff2'); }
+.tw { transform-box: fill-box; transform-origin: center; animation: twinkle 5s ease-in-out infinite; }
+.tw1 { animation-duration: 4.6s; } .tw2 { animation-duration: 6.2s; animation-delay: -1.4s; }
+.tw3 { animation-duration: 7.4s; animation-delay: -3s; } .tw4 { animation-duration: 5.4s; animation-delay: -2.2s; }
+@keyframes twinkle { 0%, 100% { opacity: .95; transform: scale(1); } 50% { opacity: .35; transform: scale(.62) rotate(25deg); } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+
+<defs>
+  <linearGradient id="cdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF8"/><stop offset="1" stop-color="#FFF4DE"/></linearGradient>
+  <radialGradient id="cdo"><stop offset="0" stop-color="#FFDDDD" stop-opacity=".55"/><stop offset="1" stop-color="#FFDDDD" stop-opacity="0"/></radialGradient>
+  <clipPath id="cdc"><rect width="480" height="240" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#cdc)">
+  <circle cx="413" cy="29" r="202" fill="url(#cdo)"/>
+  
+<rect x="190" y="38" width="104" height="186" rx="20" fill="#2B2233" stroke="#C99A9A" stroke-width="1.4"/>
+<rect x="222" y="46" width="40" height="8" rx="4" fill="#1B1520"/>
+<path d="M254,104 A22,22 0 1 1 236,74 A17,17 0 1 0 254,104 Z" fill="#FFF4DE"/>
+<rect x="206" y="146" width="72" height="16" rx="8" fill="#FFDDDD"/>
+<rect x="214" y="172" width="56" height="8" rx="4" fill="#5E4A6A" opacity=".8"/>
+<rect x="222" y="188" width="40" height="8" rx="4" fill="#5E4A6A" opacity=".6"/>
+<path class="tw tw1" d="M214,75.5 Q214.99,79.01 218.5,80 Q214.99,80.99 214,84.5 Q213.01,80.99 209.5,80 Q213.01,79.01 214,75.5 Z" fill="#FFF4DE" opacity="1"/><path class="tw tw3" d="M272,122.5 Q272.77,125.23 275.5,126 Q272.77,126.77 272,129.5 Q271.23,126.77 268.5,126 Q271.23,125.23 272,122.5 Z" fill="#FFF4DE" opacity="1"/><path class="tw tw2" d="M266,67 Q266.66,69.34 269,70 Q266.66,70.66 266,73 Q265.34,70.66 263,70 Q265.34,69.34 266,67 Z" fill="#FFF4DE" opacity="1"/>
+<path class="tw tw2" d="M120,82 Q121.76,88.24 128,90 Q121.76,91.76 120,98 Q118.24,91.76 112,90 Q118.24,88.24 120,82 Z" fill="#C99A9A" opacity="1"/><path class="tw tw4" d="M372,163 Q373.54,168.46 379,170 Q373.54,171.54 372,177 Q370.46,171.54 365,170 Q370.46,168.46 372,163 Z" fill="#C99A9A" opacity="1"/><path class="tw tw1" d="M390,75 Q391.1,78.9 395,80 Q391.1,81.1 390,85 Q388.9,81.1 385,80 Q388.9,78.9 390,75 Z" fill="#C99A9A" opacity="1"/>
+
+<rect x="20" y="18" width="142" height="26" rx="13" fill="#FFF4DE" stroke="#F0DEDA"/>
+<text x="32" y="36" font-family="'JetBrains Mono', 'Fira Code', 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#856565">ui/ux · mobile</text>
+</g>
+<rect x=".5" y=".5" width="479" height="239" rx="24" fill="none" stroke="#F0DEDA"/>
+
+</svg>

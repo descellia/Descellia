@@ -86,7 +86,6 @@
   <clipPath id="nnc"><rect width="1000" height="250" rx="24"/></clipPath>
 </defs>
 <g clip-path="url(#nnc)">
-  <rect width="1000" height="250" fill="url(#nng)"/>
   <circle cx="860" cy="30" r="420" fill="url(#nno)"/>
   <path d="M150,89.0 Q235.0,61.0 320,53.0" fill="none" stroke="#5E4A4C" stroke-width="1.00" opacity=".9"/>
 <path class="nns0" d="M150,89.0 Q235.0,61.0 320,53.0" fill="none" stroke="#FFF4DE" stroke-width="1.60" stroke-linecap="round" stroke-dasharray="6 222" stroke-dashoffset="228" opacity="0"/>

@@ -19,7 +19,7 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 
-<rect width="1000" height="300" rx="24" fill="#0D1117" stroke="#403638"/>
+<rect x=".5" y=".5" width="999" height="299" rx="24" fill="none" stroke="#403638"/>
 <text x="40" y="48" font-family="'Cormorant Garamond', 'Playfair Display', Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="24" fill="#FFDDDD">Contribution garden</text>
 <text x="40" y="72" font-family="'Manrope', 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="500" font-size="13" fill="#D8CACA">96 contributions in the last year · one plant per week, taller means more activity</text>
 <ellipse class="pt pt0" cx="384" cy="60" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/><ellipse class="pt pt1" cx="149" cy="64" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/><ellipse class="pt pt2" cx="457" cy="89" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/><ellipse class="pt pt3" cx="219" cy="67" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/><ellipse class="pt pt4" cx="888" cy="46" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/><ellipse class="pt pt5" cx="767" cy="67" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/><ellipse class="pt pt6" cx="749" cy="46" rx="3.2" ry="1.8" fill="#E8C4C4" opacity=".7"/>
